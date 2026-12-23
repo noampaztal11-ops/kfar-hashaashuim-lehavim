@@ -1440,7 +1440,8 @@ const GRP = {out:"tt", in:"tt", goal:"gh", hoop:"gh", wt:"fit"};
 /* קטגוריות ראשיות ותת-לשוניות של הקטלוג */
 const TREE=[["all","הכל",[]],
  ["games","שולחנות משחק",[["tt","פינג פונג"],["foos","כדורגל"],["hockey","הוקי אוויר"],["pool","ביליארד"],["poker","פוקר"],["acc","כיסויים"]]],
- ["court","חצר",[["tramp","טרמפולינות"],["swing","נדנדות"],["slide","מגלשות"]]],
+ ["trampt","טרמפולינות",[["tramp","טרמפולינות"]]],
+ ["yard","נדנדות ומגלשות",[["swing","נדנדות"],["slide","מגלשות"]]],
  ["fit","מוצרי כושר",[["cardio","הליכונים ואליפטיקל"],["power","מולטי טריינר ומתקנים"],["bench","ספות כושר"],["wt","משקולות"],["facc","אביזרים"]]],
  ["gh","שערים וסלים",[["hoop","מתקני סל"],["goal","שערי כדורגל"]]],
  ["ride","אופניים וקורקינטים",[["connect","PREMIUM אלומיניום","אופני PREMIUM אלומיניום"],["branded","ממותגות","אופניים ממותגות"],["vint","וינטג׳","אופני וינטג׳"],["scoot","קורקינטי Grow","קורקינטי פעלולים Grow"],["kscoot","קורקינטים לילדים"]]],
@@ -1454,7 +1455,7 @@ const TY=p=>{const c=p.cat,n=p.name;
  if(c==="cars")return /^(ספק|מצבר)/.test(n)?"power6":/^בימבה/.test(n)?"bimba":/^אופנוע/.test(n)?"moto":/^טרקטורון/.test(n)?"atv":/באגי|קארטינג|קרטינג|^רכב שטח/.test(n)?"buggy":"car";
  return c;};
 /* לשוניות בתפריט העליון שמאחדות שני סוגים */
-const MIX={brvint:["branded","vint"],scoots:["scoot","kscoot"],yard:["swing","slide"]};
+const MIX={brvint:["branded","vint"],scoots:["scoot","kscoot"]};
 const PAR={},SUBI={};TREE.forEach(([k,,s])=>s.forEach(([x],i)=>{PAR[x]=k;SUBI[x]=Object.keys(SUBI).length;}));
 const LBL = {out:"לחוץ", in:"לבית", acc:"כיסוי", tramp:"טרמפולינה", foos:"כדורגל שולחן", hockey:"הוקי אוויר", poker:"פוקר", pool:"ביליארד", goal:"שער כדורגל", hoop:"מתקן סל", fit:"ציוד כושר", wt:"משקולות", yard:"משחקי חצר", bike:"אופניים", scoot:"קורקינטים", kscoot:"קורקינטים לילדים"};
 const CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
@@ -1497,13 +1498,13 @@ const chips = document.getElementById("chips"), grid = document.getElementById("
 const CSEL={};
 function drawGrid(){
   const hadF=chips.contains(document.activeElement);const sel=MIX[cur]||[cur];const par=PAR[sel[0]]||cur;const node=TREE.find(t=>t[0]===par)||TREE[0];
-  chips.innerHTML=`<div class="ctabs" role="group" aria-label="קטגוריות">${TREE.map(([k,l])=>`<button type="button" class="ctab" id="chip-${k}" data-k="${k}" aria-pressed="${k===par}">${esc(l)}</button>`).join("")}</div>${node[2].length?`<div class="csubs" role="group" aria-label="סוגים: ${esc(node[1])}"><button type="button" class="csub" data-k="${par}" aria-pressed="${cur===par}">הכל</button>${node[2].map(([k,l])=>`<button type="button" class="csub" data-k="${k}" aria-pressed="${sel.includes(k)}">${esc(l)}</button>`).join("")}</div>`:""}`;
+  chips.innerHTML=`<div class="ctabs" role="group" aria-label="קטגוריות">${TREE.map(([k,l])=>`<button type="button" class="ctab" id="chip-${k}" data-k="${k}" aria-pressed="${k===par}">${esc(l)}</button>`).join("")}</div>${node[2].length>1?`<div class="csubs" role="group" aria-label="סוגים: ${esc(node[1])}"><button type="button" class="csub" data-k="${par}" aria-pressed="${cur===par}">הכל</button>${node[2].map(([k,l])=>`<button type="button" class="csub" data-k="${k}" aria-pressed="${sel.includes(k)}">${esc(l)}</button>`).join("")}</div>`:""}`;
   chips.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{cur=b.dataset.k;drawGrid();});
   if(hadF)(chips.querySelector('.csub[aria-pressed=true]')||chips.querySelector('.ctab[aria-pressed=true]'))?.focus({preventScroll:true});
   const LAST=["611398","611401"]; const RK=p=>(p.cat==="out"?0:1)+(LAST.includes(p.id)?2:0);
   const list = P.filter(p=>{const t=TY(p);return cur==="all"||PAR[t]===cur||sel.includes(t)||(cur==="slide"&&p.cat==="yard"&&/מגלש/.test(p.name));}).sort((x,y)=>SUBI[TY(x)]-SUBI[TY(y)]||RK(x)-RK(y));
   const cnt={};list.forEach(p=>{const t=TY(p);cnt[t]=(cnt[t]||0)+1;});const many=cur!=="slide"&&Object.keys(cnt).length>1;let pS="",pT="";
-  const sec=p=>{if(!many)return "";const t=TY(p),k=PAR[t],n=TREE.find(x=>x[0]===k);let h="";if(cur==="all"&&k!==pS){pS=k;h+=`<div class="gsec" role="heading" aria-level="3">${esc(n[1])}</div>`;}if(t!==pT){pT=t;h+=`<div class="gsub" role="heading" aria-level="${cur==="all"?4:3}">${esc((x=>x[2]||x[1])(n[2].find(x=>x[0]===t)))}<small>${cnt[t]}</small></div>`;}return h;};
+  const sec=p=>{if(!many)return "";const t=TY(p),k=PAR[t],n=TREE.find(x=>x[0]===k);let h="";if(cur==="all"&&k!==pS){pS=k;h+=`<div class="gsec" role="heading" aria-level="3">${esc(n[1])}</div>`;}if(t!==pT&&n[2].length>1){pT=t;h+=`<div class="gsub" role="heading" aria-level="${cur==="all"?4:3}">${esc((x=>x[2]||x[1])(n[2].find(x=>x[0]===t)))}<small>${cnt[t]}</small></div>`;}return h;};
   document.getElementById("count").textContent = `${list.length} מוצרים`;document.querySelectorAll(".nav a[data-chip]").forEach(x=>x.classList.toggle("on",x.dataset.chip===cur));{const h=document.querySelector(".hdr");if(h)document.documentElement.style.setProperty("--hh",(h.offsetHeight-40)+"px");}
   grid.innerHTML = list.map(p=>sec(p)+`
    <article class="card">
