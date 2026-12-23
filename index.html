@@ -372,7 +372,7 @@ body>section.contact{border-radius:0 0 28px 28px}
 .card .pic img{width:100%;height:100%;object-fit:contain;padding:8px}
 .card .badge{position:absolute;top:14px;inset-inline-start:14px;background:var(--y);color:var(--ink);font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
 .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card .brandn{color:var(--pink);font-weight:700;font-size:14px}.blogo{width:46px;height:46px;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.18);display:block;background:#fff}#sheet .pinfo .blogo{width:54px;height:54px;margin-bottom:4px}
+.card .brandn{color:var(--pink);font-weight:700;font-size:14px}.blogo{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.22);background:#fff;z-index:2;object-fit:contain!important;padding:0!important}.galwrap .blogo{width:56px;height:56px;right:12px;bottom:52px}.card .pic img.blogo{position:absolute!important;inset:auto 8px 8px auto!important;width:44px!important;height:44px!important;max-width:none!important;transform:none!important;margin:0!important}.galwrap img.blogo{position:absolute!important;inset:auto 12px 52px auto!important;width:56px!important;height:56px!important}
 .card h3{font-size:21px}
 .card ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;flex:1}
 .card li{display:flex;gap:8px;color:var(--soft);font-size:16px;line-height:1.4}
@@ -1455,9 +1455,9 @@ function drawGrid(){
   document.getElementById("count").textContent = `${list.length} מוצרים`;document.querySelectorAll(".nav a[data-chip]").forEach(x=>x.classList.toggle("on",x.dataset.chip===cur));{const h=document.querySelector(".hdr");if(h)document.documentElement.style.setProperty("--hh",(h.offsetHeight-40)+"px");}
   grid.innerHTML = list.map(p=>`
    <article class="card">
-     <a class="pic" href="#p-${p.id}" aria-label="${esc(p.name)} – לכל הפרטים"><img src="${esc(p.colors&&!p.vlab?p.colors[CSEL[p.id]||0].imgs[0]:p.imgs[0])}" alt="${esc(p.name)}" loading="lazy">${p.video?`<span class="vbadge">▶ כולל סרטון</span>`:""}${ORIG[p.id]?`<span class="sribbon">מבצע</span>`:""}<img class="clogo" src="img/logo-tile.png" alt="כפר השעשועים להבים"></a>
+     <a class="pic" href="#p-${p.id}" aria-label="${esc(p.name)} – לכל הפרטים"><img src="${esc(p.colors&&!p.vlab?p.colors[CSEL[p.id]||0].imgs[0]:p.imgs[0])}" alt="${esc(p.name)}" loading="lazy">${p.video?`<span class="vbadge">▶ כולל סרטון</span>`:""}${ORIG[p.id]?`<span class="sribbon">מבצע</span>`:""}<img class="clogo" src="img/logo-tile.png" alt="כפר השעשועים להבים">${p.blogo?`<img class="blogo" src="${esc(p.blogo)}" alt="${esc(p.brand)}">`:""}</a>
      <div class="body">
-       ${p.blogo?`<img class="blogo" src="${esc(p.blogo)}" alt="${esc(p.brand)}" title="${esc(p.brand)}">`:`<span class="brandn">${esc(p.brand)}</span>`}
+       ${p.blogo?"":`<span class="brandn">${esc(p.brand)}</span>`}
        <h3>${esc(p.name)}</h3>
        ${p.vlab?`<div class="cdots"><span>${p.vlab==="מידה"?"גדלים":p.vlab}: ${p.colors.map(c=>c.n.replace(" אינץ'","")).join(" · ")} אינץ'</span></div>`:p.colors?`<div class="cdots">${p.colors.map((c,i)=>`<button type="button" class="dot" data-pid="${p.id}" data-ci="${i}" aria-label="${esc(c.n)}" aria-pressed="${i===(CSEL[p.id]||0)}" style="background:${c.sw}"></button>`).join("")}<span class="cdn">${esc(p.colors[CSEL[p.id]||0].n)}</span></div>`:""}
        ${p.price?`${ORIG[p.id]?`<div class="sbox"><div class="srow"><span class="snow">${nis(p.price)}</span><span class="swas">${nis(ORIG[p.id])}</span></div><div class="sdate">⏰ המבצע עד ${SALE_END}</div></div>`:`<div class="cprice">${nis(p.price)}</div>`}`:`<div class="cprice ask">מחיר בטלפון</div>`}
@@ -1474,11 +1474,11 @@ function openP(p){
   pc.innerHTML = `
    <div class="pbody">
      <div>
-       <div class="galwrap"><img class="plogo" src="img/logo-tile.png" alt="כפר השעשועים להבים"><div class="gal" id="gal">${p.imgs.map((s,i)=>`<img src="${esc(s)}" alt="${esc(p.name)} – תמונה ${i+1}" data-zi="${i}">`).join("")}</div>${p.imgs.length>1?`<button class="garr gprev" id="gPrev" aria-label="התמונה הקודמת">›</button><button class="garr gnext" id="gNext" aria-label="התמונה הבאה">‹</button><span class="gcount" id="gCount">1 / ${p.imgs.length}</span>`:""}<button class="gzoom" id="gZoom" aria-label="הגדלת התמונה">🔍 הגדלה</button></div>
+       <div class="galwrap"><img class="plogo" src="img/logo-tile.png" alt="כפר השעשועים להבים">${p.blogo?`<img class="blogo" src="${esc(p.blogo)}" alt="${esc(p.brand)}">`:""}<div class="gal" id="gal">${p.imgs.map((s,i)=>`<img src="${esc(s)}" alt="${esc(p.name)} – תמונה ${i+1}" data-zi="${i}">`).join("")}</div>${p.imgs.length>1?`<button class="garr gprev" id="gPrev" aria-label="התמונה הקודמת">›</button><button class="garr gnext" id="gNext" aria-label="התמונה הבאה">‹</button><span class="gcount" id="gCount">1 / ${p.imgs.length}</span>`:""}<button class="gzoom" id="gZoom" aria-label="הגדלת התמונה">🔍 הגדלה</button></div>
        <div class="thumbs" id="thumbs">${p.imgs.map((s,i)=>`<button id="th${i}" aria-label="תמונה ${i+1}" aria-current="${i===0}"><img src="${esc(s)}" alt=""></button>`).join("")}</div>
      </div>
      <div class="pinfo">
-       ${p.blogo?`<img class="blogo" src="${esc(p.blogo)}" alt="${esc(p.brand)}" title="${esc(p.brand)}">`:`<span class="brandn">${esc(p.brand)}</span>`}
+       ${p.blogo?"":`<span class="brandn">${esc(p.brand)}</span>`}
        <h2 id="pTitle">${esc(p.name)}</h2>
        ${ORIG[p.id]?`<div class="sbox big"><span class="stag">🔥 מחיר מבצע</span><div class="srow"><span class="snow">${nis(p.price)}</span><span class="swas">${nis(ORIG[p.id])}</span></div><div class="sdate">⏰ המבצע בתוקף עד ${SALE_END}</div></div>`:""}<div class="pprice${ORIG[p.id]?" onsale":""}">${p.price&&!ORIG[p.id]?nis(p.price):(p.price?"":"מחיר בטלפון")}${p.sku?`<small>מק"ט ${esc(p.sku)}</small>`:""}</div>${RKT(p)?`<p class="pnote">* זוג מחבטים וכדורים במתנה</p>`:""}${PNOTE[p.id]?`<p class="pnote">${esc(PNOTE[p.id])}</p>`:""}${p.cat==="bike"?`<div class="asmnote">${p.asm||"* מגיע מורכב 💯"}</div>`:""}
        <p class="lead">${esc(p.lead)}</p>
