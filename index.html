@@ -557,6 +557,7 @@ body>section.contact{border-radius:0 0 28px 28px}
 .btn.add{background:var(--blue);color:#fff}
 .btn.add:hover{background:#1238a3}
 .csw{margin:0 0 16px}.csw h4{margin:0 0 8px;font-size:16px}.csw h4 b{color:var(--blue)}.csw .sw{display:flex;flex-wrap:wrap;gap:8px}.csw button{display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px 5px 8px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}.csw button[aria-pressed=true]{border-color:var(--blue);background:#eef2ff;font-weight:700}.csw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+.casm{display:inline-block;background:#15803d;color:#fff;border-radius:8px;padding:4px 10px;margin:0 0 8px;font-size:14px;font-weight:800;line-height:1.35}
 .asmnote{background:#e9f9ef;border:2px solid #15803d;color:#0d5e2e;border-radius:14px;padding:9px 14px;margin:0 0 16px;font-size:18px;font-weight:800}
 .cdots{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:2px 0 6px;font-size:13px;color:var(--soft)}.cdots span{white-space:nowrap}.cdots .dot{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);padding:0;cursor:pointer;flex:none}.cdots .dot[aria-pressed=true]{box-shadow:0 0 0 2px var(--blue);transform:scale(1.12)}.cdots .cdn{font-weight:700;color:var(--ink);margin-inline-start:4px}.cdots i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
 .btn.add.big{width:100%;margin-bottom:10px}
@@ -1454,8 +1455,8 @@ const ASKA=["out","in","poker","pool","fit","goal"];
 const num = s => s==="חינם"?0:parseInt(String(s).replace(/[^0-9]/g,""))||0;
 const nz=t=>t.replace(/["'׳״()]/g,"").replace(/[-־\s]+/g," ").replace(/יי/g,"י").replace(/וו/g,"ו").replace(/^ /,"");
 /* משלוח של החנות לפי יישוב, מחיר אחד לכל ההזמנה. לשינוי מחיר מעדכנים כאן בלבד. רכבים ממונעים ומכוניות קארטינג: בתיאום מראש */
-/* מגיעים בקרטון, בלי הרכבה: כל הקורקינטים, תלת-אופן, STARPLAY */
-const CRT=p=>["scoot","kscoot","escoot"].includes(p.cat)||p.id==="9143167"||p.brand==="STARPLAY";
+/* מגיעים בקרטון, בלי הרכבה: כל הקורקינטים, תלת-אופן, אופנוע איזון, טרמפולינות דרבי, STARPLAY */
+const CRT=p=>["scoot","kscoot","escoot"].includes(p.cat)||p.id==="9143167"||p.brand==="STARPLAY"||p.brand==="DERBY"||p.id==="9663361";
 P.forEach(p=>{if(CRT(p))p.feats=[...p.feats,"מגיע בקרטון"];});
 const ZONES=[[10,"להבים"],[30,"גבעות בר|שובל|בית קמה|דביר|להב|עומר|מיתר|סנסנה|כרמית|אשכולות|באר שבע"],[40,"שומריה"]];
 const ZP=Object.fromEntries(ZONES.flatMap(([v,s])=>s.split("|").map(n=>[nz(n),v])));ZP["בש"]=ZP["באר שבע"];
@@ -1580,7 +1581,7 @@ function drawGrid(){
        <h3>${esc(p.name)}</h3>
        ${p.vlab?`<div class="cdots"><span>${p.vlab==="מידה"?"גדלים":p.vlab}: ${p.colors.map(c=>c.n.replace(" אינץ'","")).join(" · ")} אינץ'</span></div>`:p.colors?`<div class="cdots">${p.colors.map((c,i)=>`<button type="button" class="dot" data-pid="${p.id}" data-ci="${i}" aria-label="${esc(c.n)}" aria-pressed="${i===(CSEL[p.id]||0)}" style="background:${c.sw}"></button>`).join("")}<span class="cdn">${esc(p.colors[CSEL[p.id]||0].n)}</span></div>`:""}
        ${p.price?`${ORIG[p.id]?`<div class="sbox"><div class="srow"><span class="snow">${nis(p.price)}</span><span class="swas">${nis(ORIG[p.id])}</span></div><div class="sdate">⏰ המבצע עד ${SALE_ENDS[p.id]||SALE_END}</div></div>`:`<div class="cprice">${nis(p.price)}</div>`}`:`<div class="cprice ask">מחיר בטלפון</div>`}
-       <ul>${p.hi.map(h=>`<li>${CHECK}<span>${esc(h)}</span></li>`).join("")}</ul>
+       ${PEDB(p)?`<div class="casm">🚲 מורכב 100% *</div>`:""}<ul>${p.hi.map(h=>`<li>${CHECK}<span>${esc(h)}</span></li>`).join("")}</ul>
        <div class="cbtns"><a class="btn" href="#p-${p.id}">לכל הפרטים</a><button class="btn add" data-add="${p.id}">🛒 הוסף לסל</button></div>
      </div>
    </article>`).join("");
@@ -1607,7 +1608,7 @@ function openP(p){
      <div class="pinfo">
        ${p.blogo&&p.cat==="cars"?"":`<span class="brandn">${esc(p.brand)}</span>`}
        <h2 id="pTitle">${esc(p.name)}</h2>
-       ${ORIG[p.id]?`<div class="sbox big"><span class="stag">🔥 מחיר מבצע</span><div class="srow"><span class="snow">${nis(p.price)}</span><span class="swas">${nis(ORIG[p.id])}</span></div><div class="sdate">⏰ המבצע בתוקף עד ${SALE_ENDS[p.id]||SALE_END}</div></div>`:""}<div class="pprice${ORIG[p.id]?" onsale":""}">${p.price&&!ORIG[p.id]?nis(p.price):(p.price?"":"מחיר בטלפון")}${p.sku?`<small>מק"ט ${esc(p.sku)}</small>`:""}</div>${RKT(p)?`<p class="pnote">* זוג מחבטים וכדורים במתנה</p>`:""}${PNOTE[p.id]?`<p class="pnote">${esc(PNOTE[p.id])}</p>`:""}${p.cat==="bike"&&p.id!=="9663361"&&!CRT(p)&&(p.asm||!PEDB(p))?`<div class="asmnote">${p.asm||"* מגיע מורכב 💯"}</div>`:""}
+       ${ORIG[p.id]?`<div class="sbox big"><span class="stag">🔥 מחיר מבצע</span><div class="srow"><span class="snow">${nis(p.price)}</span><span class="swas">${nis(ORIG[p.id])}</span></div><div class="sdate">⏰ המבצע בתוקף עד ${SALE_ENDS[p.id]||SALE_END}</div></div>`:""}<div class="pprice${ORIG[p.id]?" onsale":""}">${p.price&&!ORIG[p.id]?nis(p.price):(p.price?"":"מחיר בטלפון")}${p.sku?`<small>מק"ט ${esc(p.sku)}</small>`:""}</div>${RKT(p)?`<p class="pnote">* זוג מחבטים וכדורים במתנה</p>`:""}${PNOTE[p.id]?`<p class="pnote">${esc(PNOTE[p.id])}</p>`:""}${PEDB(p)?`<div class="asmnote">${p.asm||"* מגיע מורכב 💯"}</div>`:""}
        <p class="lead">${esc(p.lead)}</p>
        ${p.about.length?`<div class="about"><h3>על המוצר</h3>${p.about.map(x=>`<p>${esc(x)}</p>`).join("")}</div>`:""}
        <ul class="hl">${p.hi.map(h=>`<li>${CHECK}<span>${esc(h)}</span></li>`).join("")}</ul>
