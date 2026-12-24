@@ -1593,7 +1593,7 @@ const step=t=>{const dt=Math.min(64,t-last);last=t;
 if(!RM&&!window.mqStop&&H&&!paused&&!hover&&t>resumeAt&&!document.hidden){began=true;pos=wrap(pos-(H/23300)*dt);el.scrollLeft=pos;setV=el.scrollLeft;}
 requestAnimationFrame(step);};requestAnimationFrame(step);}}catch(e){console.error(e)}})(); window.setCat=k=>{clearQ();cur=k;drawGrid();};
 /* כיסויים מוצעים בתוך שולחנות פינג פונג. שולחן קבוע או מתקפל למזוודה: רק הכיסוי למצב פתוח */
-const inCart=id=>{try{return cart.some(x=>x.id===id);}catch(e){try{return JSON.parse(localStorage.getItem("kfar-lehavim-cart")||"[]").some(x=>x.id===id);}catch(_){return false;}}};
+const inCart=id=>{try{return cart.some(x=>x.id===id);}catch(e){try{return JSON.parse(sessionStorage.getItem("kfar-lehavim-cart")||"[]").some(x=>x.id===id);}catch(_){return false;}}};
 const covRow=(c,on)=>`<div class="covr"><button type="button" class="cvz" data-cvz="${c.id}" aria-label="הגדלת התמונה: ${esc(c.name)}"><img src="${esc(c.imgs[0])}" alt=""><i><svg viewBox="0 0 24 24" fill="none" stroke="#17152a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></i></button><span>${esc(c.name)}<b>${nis(c.price)}</b></span><button type="button" class="cva" data-cv="${c.id}" aria-pressed="${!!on}">${on?"נוסף ✓":"הוסף כיסוי"}</button></div>`;
 const COVERS=p=>["out","in"].includes(p.cat)?(["611401","611398","7120866"].includes(p.id)?["620050"]:["620013","620050"]).map(i=>P.find(x=>x.id===i)).filter(Boolean):[];
 const chips = document.getElementById("chips"), grid = document.getElementById("grid");
