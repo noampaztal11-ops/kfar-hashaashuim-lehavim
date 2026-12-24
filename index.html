@@ -1579,7 +1579,7 @@ function openP(p){
      <div class="pinfo">
        ${p.blogo&&p.cat==="cars"?"":`<span class="brandn">${esc(p.brand)}</span>`}
        <h2 id="pTitle">${esc(p.name)}</h2>
-       ${ORIG[p.id]?`<div class="sbox big"><span class="stag">🔥 מחיר מבצע</span><div class="srow"><span class="snow">${nis(p.price)}</span><span class="swas">${nis(ORIG[p.id])}</span></div><div class="sdate">⏰ המבצע בתוקף עד ${SALE_ENDS[p.id]||SALE_END}</div></div>`:""}<div class="pprice${ORIG[p.id]?" onsale":""}">${p.price&&!ORIG[p.id]?nis(p.price):(p.price?"":"מחיר בטלפון")}${p.sku?`<small>מק"ט ${esc(p.sku)}</small>`:""}</div>${RKT(p)?`<p class="pnote">* זוג מחבטים וכדורים במתנה</p>`:""}${PNOTE[p.id]?`<p class="pnote">${esc(PNOTE[p.id])}</p>`:""}${p.cat==="bike"?`<div class="asmnote">${p.asm||"* מגיע מורכב 💯"}</div>`:""}
+       ${ORIG[p.id]?`<div class="sbox big"><span class="stag">🔥 מחיר מבצע</span><div class="srow"><span class="snow">${nis(p.price)}</span><span class="swas">${nis(ORIG[p.id])}</span></div><div class="sdate">⏰ המבצע בתוקף עד ${SALE_ENDS[p.id]||SALE_END}</div></div>`:""}<div class="pprice${ORIG[p.id]?" onsale":""}">${p.price&&!ORIG[p.id]?nis(p.price):(p.price?"":"מחיר בטלפון")}${p.sku?`<small>מק"ט ${esc(p.sku)}</small>`:""}</div>${RKT(p)?`<p class="pnote">* זוג מחבטים וכדורים במתנה</p>`:""}${PNOTE[p.id]?`<p class="pnote">${esc(PNOTE[p.id])}</p>`:""}${p.cat==="bike"&&p.id!=="9663361"?`<div class="asmnote">${p.asm||"* מגיע מורכב 💯"}</div>`:""}
        <p class="lead">${esc(p.lead)}</p>
        ${p.about.length?`<div class="about"><h3>על המוצר</h3>${p.about.map(x=>`<p>${esc(x)}</p>`).join("")}</div>`:""}
        <ul class="hl">${p.hi.map(h=>`<li>${CHECK}<span>${esc(h)}</span></li>`).join("")}</ul>
