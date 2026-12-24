@@ -1438,7 +1438,7 @@ function OPTS(p){
   else {o.push({k:"del",l:"משלוח",v:null});}
   return o;}
 const SL=(p,o)=>o.k==="pick"?"איסוף עצמי בלהבים (בתיאום מראש)":o.k==="del"?(p.asmOnly?"הובלה והרכבה":p.ship?"הובלה בלבד":"משלוח"):(o.l.replace("הובלה + ","הובלה ו")+(o.v===null?"":""));
-const PICKD=p=>p.cat==="yard"||p.cat==="bike"||p.cat==="scoot"||p.cat==="kscoot";
+const PICKD=p=>p.cat==="yard"||ARR(p);
 const optOf=(p,k)=>OPTS(p).find(x=>x.k===k)||(PICKD(p)?OPTS(p)[0]:OPTS(p)[1]||OPTS(p)[0]);
 const ov = v => v===null?"בתיאום":v===0?"חינם":nis(v);
 
