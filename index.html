@@ -1770,7 +1770,7 @@ function BILL(){const {t,s,z,need,zv}=SUM(),row=(a,b,c)=>`<div class="bl${c||""}
   if(nf)H+=row((asm?"הובלה והרכבה":"הובלה")+city,ov(ns));
   if(na)H+=row(z||nf?"משלוח לשאר המוצרים":"משלוח"+city,"בתיאום");
   if(!z&&!nd)H+=row("איסוף עצמי מהחנות בלהבים","חינם");
-  return `<div class="bill"><h4>פירוט ההזמנה</h4>${H}${row('סה"כ',nis(t+s)," tot")}</div>`;}
+  return `<div class="bill"><h4>פירוט ההזמנה</h4>${H}${row('סה"כ לתשלום',nis(t+s)," tot")}</div>`;}
 function drawCart(){
   zMsg(true);
   const L=document.getElementById("cartList");
