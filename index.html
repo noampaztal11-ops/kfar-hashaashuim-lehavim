@@ -1466,7 +1466,7 @@ P.forEach(p=>{if(CRT(p))p.feats=[...p.feats,"מגיע בקרטון"];});
 const ZONES=[[10,"להבים"],[30,"גבעות בר|בית קמה|דביר|להב|שובל|אשכולות|סנסנה|כרמית|מיתר|עומר|באר שבע"]];
 const ZSTD=30; /* המחיר שמוצג ליד "משלוח" לפני שנבחר יישוב */
 const ZP=Object.fromEntries(ZONES.flatMap(([v,s])=>s.split("|").map(n=>[nz(n),v])));ZP["בש"]=ZP["באר שבע"];
-const ZON=p=>!p.ship&&!/^INTEX$/i.test(p.brand||"")&&(p.cat!=="cars"||/^(ספק כוח|מצבר)/.test(p.name));
+const ZON=p=>!p.ship&&(p.id==="8657273"||!/^INTEX$/i.test(p.brand||""))&&(p.cat!=="cars"||/^(ספק כוח|מצבר)/.test(p.name));
 const zCity=()=>document.getElementById("cty").value.trim();
 const zVal=()=>ZP[nz(zCity()).trim()]??null;
 /* משלוח אקספרס מהיום להיום: אופניים וקורקינטים, ימים א'-ה' עד 14:00, בכל היישובים שברשימה חוץ מלהבים */
