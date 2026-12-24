@@ -1594,7 +1594,7 @@ if(!RM&&!window.mqStop&&H&&!paused&&!hover&&t>resumeAt&&!document.hidden){began=
 requestAnimationFrame(step);};requestAnimationFrame(step);}}catch(e){console.error(e)}})(); window.setCat=k=>{clearQ();cur=k;drawGrid();};
 /* כיסויים מוצעים בתוך שולחנות פינג פונג. שולחן קבוע או מתקפל למזוודה: רק הכיסוי למצב פתוח */
 const inCart=id=>{try{return cart.some(x=>x.id===id);}catch(e){try{return JSON.parse(localStorage.getItem("kfar-lehavim-cart")||"[]").some(x=>x.id===id);}catch(_){return false;}}};
-const covRow=(c,on)=>`<div class="covr"><button type="button" class="cvz" data-cvz="${c.id}" aria-label="הגדלת התמונה: ${esc(c.name)}"><img src="${esc(c.imgs[0])}" alt=""><i><svg viewBox="0 0 24 24" fill="none" stroke="#17152a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></i></button><span>${esc(c.name)}<b>${nis(c.price)}</b></span><button type="button" class="cva" data-cv="${c.id}" aria-pressed="${!!on}">${on?"נוסף ✓":"הוסף לסל"}</button></div>`;
+const covRow=(c,on)=>`<div class="covr"><button type="button" class="cvz" data-cvz="${c.id}" aria-label="הגדלת התמונה: ${esc(c.name)}"><img src="${esc(c.imgs[0])}" alt=""><i><svg viewBox="0 0 24 24" fill="none" stroke="#17152a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></i></button><span>${esc(c.name)}<b>${nis(c.price)}</b></span><button type="button" class="cva" data-cv="${c.id}" aria-pressed="${!!on}">${on?"נוסף ✓":"הוסף כיסוי"}</button></div>`;
 const COVERS=p=>["out","in"].includes(p.cat)?(["611401","611398","7120866"].includes(p.id)?["620050"]:["620013","620050"]).map(i=>P.find(x=>x.id===i)).filter(Boolean):[];
 const chips = document.getElementById("chips"), grid = document.getElementById("grid");
 const CSEL={};
@@ -1757,7 +1757,7 @@ cartEl.addEventListener("click",e=>{if(e.target===cartEl)closeCart();const cv=e.
   const q=e.target.closest("[data-q]");if(q){const c=cart[+q.dataset.id];c.q+= +q.dataset.q;if(c.q<1)cart=cart.filter(x=>x!==c);if(!cart.length)zFresh();saveCart();updFab();drawCart();}
   const r=e.target.closest("[data-rm]");if(r){cart=cart.filter((x,k)=>k!==+r.dataset.rm);if(!cart.length)zFresh();saveCart();updFab();drawCart();}});
 document.addEventListener("click",e=>{const z=e.target.closest("[data-cvz]");if(z){openLB(P.find(x=>x.id===z.dataset.cvz),0);return;}
-  const b=e.target.closest(".pinfo [data-cv]");if(b){const id=b.dataset.cv,on=!cart.some(x=>x.id===id);if(on)cart.push({id,q:1,o:"del"});else cart=cart.filter(x=>x.id!==id);saveCart();updFab();b.setAttribute("aria-pressed",on);b.textContent=on?"נוסף ✓":"הוסף לסל";showToast(on?"הכיסוי נוסף לסל":"הכיסוי הוסר מהסל");}});
+  const b=e.target.closest(".pinfo [data-cv]");if(b){const id=b.dataset.cv,on=!cart.some(x=>x.id===id);if(on)cart.push({id,q:1,o:"del"});else cart=cart.filter(x=>x.id!==id);saveCart();updFab();b.setAttribute("aria-pressed",on);b.textContent=on?"נוסף ✓":"הוסף כיסוי";showToast(on?"הכיסוי נוסף לסל":"הכיסוי הוסר מהסל");}});
 document.addEventListener("click",e=>{const dt=e.target.closest(".dot[data-pid]");if(dt){e.preventDefault();const p=P.find(x=>x.id===dt.dataset.pid),i=+dt.dataset.ci;CSEL[p.id]=i;const cd=dt.closest(".card");cd.querySelector(".pic img").src=p.colors[i].imgs[0];cd.querySelectorAll(".dot").forEach(x=>x.setAttribute("aria-pressed",x===dt));cd.querySelector(".cdn").textContent=p.colors[i].n;return;}const a=e.target.closest("[data-add]");if(a){e.preventDefault();const pi=a.closest(".pinfo");const pp=P.find(x=>x.id===a.dataset.add);if(pp.colors&&!pi&&!pp.vlab&&CSEL[pp.id]!=null){addToCart(pp.id,null,pp.colors[CSEL[pp.id]].n);return;}if(pp.colors&&!pi){location.hash="#p-"+pp.id;showToast("בחרו "+(pp.vlab||"צבע")+" ואז לחצו קנה עכשיו");return;}const r=pi?.querySelector("input[name=dopt]:checked");addToCart(a.dataset.add,r?.value,pp.colors?pp.colors[pc._col||0].n:"",true);if(["out","in"].includes(pp.cat)&&r?.value==="pick"&&!covFree()){cart.forEach(k=>{if(P.find(x=>x.id===k.id).cat==="acc")k.o="pick";});saveCart();drawCart();}}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&cartEl.classList.contains("open"))closeCart();});
 /* השלמת יישוב, רק בגזרת החנות: קרית גת ובית גוברין בצפון, מדרשת בן גוריון בדרום, עוטף עזה במערב. מקור הרשימה: רשות האוכלוסין, data.gov.il */
@@ -1802,6 +1802,13 @@ document.getElementById("ordForm").addEventListener("submit",e=>{
 updFab();
 
 
+/* דף ישן שנשאר בזיכרון הטלפון: אם עלתה גרסה חדשה, נטען אותה לבד. לא באמצע הזמנה */
+{let last=0;const fresh=async()=>{if(!location.protocol.startsWith("http")||Date.now()-last<60000)return;last=Date.now();
+  try{const u=location.pathname,m=(await fetch(u,{method:"HEAD",cache:"no-store"})).headers.get("last-modified"),n=Date.parse(m);
+    if(!n||n-Date.parse(document.lastModified)<2000||sessionStorage.getItem("kfar-v")===m)return;
+    if(cartEl.classList.contains("open")||!document.getElementById("zPick").hidden||document.activeElement?.matches?.("input,textarea"))return;
+    sessionStorage.setItem("kfar-v",m);await fetch(u,{cache:"reload"});location.reload();}catch(e){}};
+ setTimeout(fresh,1200);document.addEventListener("visibilitychange",()=>{if(!document.hidden)fresh();});}
 addEventListener("claude:export", e => e.detail.setRows("#grid", P.map(p => ({"דגם":p.name,"מותג":p.brand,"סוג":LBL[p.cat],"יתרונות":p.hi.join(" · ")}))));
 }
 </script>
