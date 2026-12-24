@@ -1472,7 +1472,7 @@ const items=tr.children,n=items.length/2;let H=0,pos=0,paused=0,hover=false,last
 const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 const meas=()=>{H=n?Math.abs(items[n].offsetLeft-items[0].offsetLeft):0;};
 const wrap=v=>{const max=el.scrollWidth-el.clientWidth;if(!H)return v;while(v<max-H)v+=H;while(v>max)v-=H;return v;};
-const start=()=>{meas();pos=el.scrollWidth-el.clientWidth;el.scrollLeft=pos;setV=el.scrollLeft;};
+let began=false;const start=()=>{if(began)return;meas();const f=items[1];pos=f?f.offsetLeft+f.offsetWidth+44-el.clientWidth:el.scrollWidth-el.clientWidth;el.scrollLeft=pos;setV=el.scrollLeft;resumeAt=performance.now()+1500;};
 start();window.addEventListener("resize",()=>{meas();pos=wrap(el.scrollLeft);});
 setTimeout(start,600);window.addEventListener("load",start);
 const hold=()=>{paused++;};const rel=(ms)=>{paused=Math.max(0,paused-1);resumeAt=performance.now()+(ms||1800);};
@@ -1486,9 +1486,9 @@ window.addEventListener("mousemove",e=>{if(dx===null)return;const d=e.clientX-dx
 window.addEventListener("mouseup",()=>{if(dx===null)return;dx=null;setTimeout(()=>el.classList.remove("drag"),0);});
 el.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
 /* user scroll (finger / momentum / wheel): keep looping, delay auto */
-el.addEventListener("scroll",()=>{const v=el.scrollLeft;if(Math.abs(v-setV)>1.5){resumeAt=performance.now()+1800;const w=wrap(v);if(Math.abs(w-v)>1&&!paused){el.scrollLeft=w;}pos=el.scrollLeft;setV=pos;}},{passive:true});
+el.addEventListener("scroll",()=>{const v=el.scrollLeft;if(Math.abs(v-setV)>1.5){began=true;resumeAt=performance.now()+1800;const w=wrap(v);if(Math.abs(w-v)>1&&!paused){el.scrollLeft=w;}pos=el.scrollLeft;setV=pos;}},{passive:true});
 const step=t=>{const dt=Math.min(64,t-last);last=t;
-if(!RM&&!window.mqStop&&H&&!paused&&!hover&&t>resumeAt&&!document.hidden){pos=wrap(pos-(H/23300)*dt);el.scrollLeft=pos;setV=el.scrollLeft;}
+if(!RM&&!window.mqStop&&H&&!paused&&!hover&&t>resumeAt&&!document.hidden){began=true;pos=wrap(pos-(H/23300)*dt);el.scrollLeft=pos;setV=el.scrollLeft;}
 requestAnimationFrame(step);};requestAnimationFrame(step);}}catch(e){console.error(e)}})(); window.setCat=k=>{cur=k;drawGrid();};
 /* כיסויים מוצעים בתוך שולחנות פינג פונג. שולחן קבוע או מתקפל למזוודה: רק הכיסוי למצב פתוח */
 const inCart=id=>{try{return cart.some(x=>x.id===id);}catch(e){try{return JSON.parse(localStorage.getItem("kfar-lehavim-cart")||"[]").some(x=>x.id===id);}catch(_){return false;}}};
