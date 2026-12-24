@@ -1619,7 +1619,7 @@ function openP(p){
        ${p.inc.length?`<div class="box"><h3>מה כלול</h3><ul>${p.inc.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
        <div class="box ship"><h3>חשוב לדעת על ההובלה</h3><ul>${(p.cat==="kscoot"?["מועד המשלוח בתיאום מראש.","אפשר גם לאסוף מהסניף בלהבים."]:ARR(p)?[ZON(p)?"מועד המשלוח בתיאום מראש.":"משלוח בתיאום מראש.",...DTERMS.slice(1)]:DTERMS).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
        ${p.war.length?`<div class="box"><h3>אחריות</h3><ul>${p.war.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
-       <div class="warn"><b>חשוב לדעת</b>${p.warn.map(w=>`<p>${esc(w)}</p>`).join("")}<p>התמונות להמחשה בלבד.</p></div>
+       <div class="warn"><b>חשוב לדעת</b>${p.warn.map(w=>`<p>${esc(w)}</p>`).join("")}<p>התמונות להמחשה בלבד.</p>${p.cat==="bike"&&/^אופני /.test(p.name)?"<p>* במשלוח ליישובים אחרים (מחוץ ללהבים): האופניים מגיעים מורכבים 95%. נשאר לחבר פדלים ופעמון, ליישר את ההגה ולהדק היטב. צריך עזרה? אנחנו זמינים בטלפון.</p>":""}</div>
      </div>
    </div>`;
   sheet.classList.add("open"); document.body.style.overflow="hidden"; sheet.scrollTop=0;
