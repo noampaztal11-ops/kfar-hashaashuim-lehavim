@@ -1717,49 +1717,36 @@ addEventListener("claude:export", e => e.detail.setRows("#grid", P.map(p => ({"�
 @media(max-width:520px){.ctabs{gap:6px 4px!important}.ctab{min-height:32px!important;padding:0 clamp(3px,1.2vw,7px)!important;font-size:clamp(10.6px,3.05vw,13px)!important;order:2}#chip-all,#chip-games,#chip-trampt{order:0}#chip-bikes,#chip-scs{order:1}}
 </style><script>(function(){var b=document.getElementById("mqPause");if(!b)return;b.addEventListener("click",function(){window.mqStop=!window.mqStop;b.setAttribute("aria-pressed",window.mqStop?"true":"false");b.setAttribute("aria-label",window.mqStop?"הפעלת תנועת הסרגל":"עצירת תנועת הסרגל");b.textContent=window.mqStop?"▶":"❚❚";});})();</script>
 <style id="desk">
-/* ===== תצוגת מחשב: כל החלקים באותו רוחב ומתאימים לגודל המסך ===== */
+/* ===== תצוגת מחשב: שוליים בצדדים, כל החלקים באותו רוחב ===== */
 @media(min-width:821px){
-:root{--pw:2000px;--gut:clamp(16px,2vw,40px)}
-body{padding:0!important}
-.infobar .wrap,.hdr .wrap,.nav .wrap{max-width:var(--pw)!important;padding-inline:var(--gut)!important}
-body>section,body>.mqw{max-width:var(--pw)!important;margin-inline:auto!important}
-body>.mqw,body>section{box-shadow:none!important}
+:root{--pw:min(1440px,calc(100% - 2*clamp(18px,4vw,90px)));--gut:clamp(14px,1.5vw,24px)}
+body{padding:0 0 32px!important}
+.infobar .wrap,.hdr .wrap,.nav .wrap{width:var(--pw)!important;max-width:none!important;padding-inline:var(--gut)!important}
+body>section,body>.mqw{width:var(--pw)!important;max-width:none!important;margin-inline:auto!important;box-shadow:none!important}
+body>section.contact{border-radius:0 0 18px 18px!important}
 html{scroll-padding-top:var(--hdh,150px)}#catalog{scroll-margin-top:0!important}
-body>section.contact{border-radius:0!important}
-.infobar{font-size:clamp(12.5px,.95vw,16px)}.infobar .waze{font-size:.9em}
-.hdr .brand img{width:clamp(50px,3.9vw,72px)!important;height:clamp(50px,3.9vw,72px)!important}
-.hdr .brand b{font-size:clamp(19px,1.55vw,28px)}.hdr .brand small{font-size:clamp(14px,1vw,18px)}
-.hdr .brand em.br{font-size:clamp(14px,1vw,18px)}
-.hdr .acts{gap:clamp(8px,.7vw,14px)}
-.hdr .wai{width:clamp(32px,2.5vw,46px)!important;height:clamp(32px,2.5vw,46px)!important}.hdr .wai svg{width:56%!important;height:56%!important}
-.hdr .tel{font-size:clamp(14px,1.1vw,20px);padding:.45em .85em}.hdr .tel small{font-size:.78em}.hdr .trust{font-size:clamp(11px,.8vw,14px)}
-.nav .wrap{gap:6px clamp(3px,.4vw,8px)!important;padding-block:8px!important}
-.nav a{font-size:clamp(12px,.88vw,17px)!important;padding:.42em .62em!important;white-space:nowrap}
-.navs svg{width:1em!important;height:1em!important}
-.hY{max-width:var(--pw)!important;padding:clamp(12px,1.2vw,22px) var(--gut) clamp(8px,.8vw,14px)!important;gap:clamp(10px,1vw,18px)!important;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}
-.sq{margin-top:0!important;gap:clamp(8px,.8vw,14px)!important}
-.sq span{font-size:clamp(14px,1.15vw,21px)!important;padding:26px 6px 9px!important}
-.mqi{width:clamp(130px,9.4vw,190px)}.mqi .ph{width:auto;height:clamp(90px,6.6vw,130px)}.mqi b{font-size:clamp(12px,.9vw,16px)}
+.hdr .wrap{padding-block:9px!important}
+.nav .wrap{gap:5px clamp(3px,.35vw,6px)!important;padding-block:7px!important}
+.nav a{font-size:clamp(12px,.86vw,13.5px)!important;padding:5px 8px!important;white-space:nowrap}
+.hY{padding:14px var(--gut) 10px!important;gap:12px!important;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}
+.sq{margin-top:0!important;gap:10px!important}
+.sq span{font-size:clamp(13.5px,1vw,16px)!important;padding:22px 6px 8px!important}
 #catalog{padding-inline:var(--gut)!important}
 #catalog .wrap{max-width:none!important}
-#catalog h2{font-size:clamp(28px,2.3vw,42px)!important}
-.cat .count{font-size:clamp(16px,1.1vw,20px)}
-.srch{max-width:clamp(480px,42vw,820px)}.srch input{height:clamp(50px,3.3vw,60px);font-size:clamp(17px,1.15vw,20px)}
-.ctabs{gap:clamp(6px,.6vw,12px)!important}
-.ctab{min-height:clamp(42px,3vw,56px)!important;padding:0 clamp(12px,1.15vw,24px)!important;font-size:clamp(15px,1.15vw,21px)!important;border-radius:10px!important}
-.csubs{gap:clamp(8px,.7vw,12px)!important}
-.csubs .csub{min-height:clamp(42px,2.9vw,54px)!important;height:auto!important;padding:0 clamp(16px,1.3vw,26px)!important;font-size:clamp(16px,1.15vw,20px)!important;border-radius:10px!important;border-color:#cfc9b2!important}
+#catalog h2{font-size:28px!important}
+.srch{max-width:520px}
+.ctabs{gap:7px!important}
+.ctab{min-height:36px!important;padding:0 13px!important;font-size:14.5px!important;border-radius:8px!important}
+.csubs{gap:7px!important}
+.csubs .csub{min-height:34px!important;height:auto!important;padding:0 14px!important;font-size:14px!important;border-radius:8px!important;border-color:#cfc9b2!important}
 .csubs .csub[aria-pressed=true]{border-color:#17152a!important}
 .ctab:hover,.csub:hover{border-color:#17152a!important}
-.grid{grid-template-columns:repeat(auto-fill,minmax(clamp(205px,14vw,310px),1fr))!important;gap:clamp(14px,1.1vw,22px)!important}
+.grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))!important;gap:16px!important}
 .card .pic{min-height:0;overflow:hidden}
-.card h3{font-size:clamp(16px,1.05vw,20px)!important}
 .card ul{align-content:start}
-.card li{font-size:clamp(14px,.9vw,17px)!important}
-.card .btn{min-height:clamp(40px,2.6vw,48px)!important;font-size:clamp(13px,.85vw,16px)!important}
 }
-@media(min-width:821px) and (max-width:1339px){.nav a{font-size:13.5px!important}.nav .nbr:first-of-type{display:block;flex-basis:100%;height:0}}
-@media(min-width:821px) and (max-width:1000px){.nav a{font-size:12px!important;padding:.42em .5em!important}.ctab{font-size:14px!important;padding:0 10px!important}}
+@media(min-width:821px) and (max-width:1379px){.nav a{font-size:13px!important}.nav .nbr:first-of-type{display:block;flex-basis:100%;height:0}}
+@media(min-width:821px) and (max-width:1000px){.nav a{font-size:12px!important;padding:5px 6px!important}}
 </style><script>(function(){var h=document.querySelector('.hdr');if(!h)return;var f=function(){document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px')};f();if(window.ResizeObserver)new ResizeObserver(f).observe(h);else addEventListener('resize',f)})()</script>
 </body>
 </html>
