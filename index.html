@@ -1758,11 +1758,13 @@ const cAdj=(p,o)=>o;
 const covOffer=()=>{if(cart.some(c=>P.find(x=>x.id===c.id).cat==="acc"))return "";const L=[...new Set(cart.flatMap(c=>COVERS(P.find(x=>x.id===c.id))))];return L.length?`<div class="covx" role="group" aria-label="כיסוי לשולחן"><h4>כיסוי לשולחן</h4>${L.map(c=>covRow(c)).join("")}</div>`:"";};
 /* חשבון: שורה לכל מוצר, שורת משלוח עם שם היישוב, וסה"כ */
 let zDone=true;
+/* מידה וצבע בחשבון. באופניים בלי בחירת מידה, המידה נלקחת מגודל הגלגלים בשם */
+const SZ=(p,col)=>{const w=!p.vlab&&p.cat==="bike"&&p.name.match(/גלגלי (\d+)"/),a=[];if(w)a.push("מידה "+w[1]+" אינץ'");if(col)a.push((p.vlab?p.vlab+" ":"")+col);return a.length?`<br><small>${esc(a.join(" · "))}</small>`:"";};
 function BILL(){const {t,s,z,need,zv}=SUM(),row=(a,b,c)=>`<div class="bl${c||""}"><span>${a}</span><b>${b}</b></div>`;
   const city=zCity()&&(zVal()!==null||zDone)?" - "+esc(zCity()):"";
   let H="",ns=0,na=false,nd=false,nf=false,asm=false;
   cart.forEach(c=>{const p=P.find(x=>x.id===c.id),o=optOf(p,c.o);
-    H+=row(`${esc(p.name.split(",")[0])}${c.c?` <small>${esc(c.c)}</small>`:""}${c.q>1?` <small>× ${c.q}</small>`:""}`,p.price?nis(p.price*c.q):"מחיר בטלפון");
+    H+=row(`${esc(p.name.split(",")[0])}${SZ(p,c.c)}${c.q>1?` <small>× ${c.q}</small>`:""}`,p.price?nis(p.price*c.q):"מחיר בטלפון");
     if(o.z||o.k==="pick")return;nd=true;if(o.v===null)na=true;else{ns+=o.v;nf=true;if(o.k.startsWith("asm")||p.asmOnly)asm=true;}});
   if(z)H+=row((xOn()?"משלוח אקספרס":"משלוח")+city,need?"לפי יישוב":zv===null?"בתיאום":nis(zv));
   if(nf)H+=row((asm?"הובלה והרכבה":"הובלה")+city,ov(ns));
