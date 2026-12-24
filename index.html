@@ -659,8 +659,8 @@ body>header.top,body>section{max-width:1680px!important}
 </div>
 
 <button class="cartfab" id="cartFab" hidden>🛒 <span>הסל שלי</span><b id="cartN">0</b></button>
-<div id="zPick" role="dialog" aria-modal="true" aria-labelledby="zPickT" hidden><div class="zbox"><div class="zhead"><b id="zPickT">לאן המשלוח?</b><button type="button" class="zx" aria-label="סגירה">×</button></div><p>המחיר לכל ההזמנה, לא לכל מוצר.</p><div class="zgrid"></div><button type="button" class="zoth" data-zo><span>יישוב אחר</span><b>בתיאום מראש</b></button></div></div>
-<style>#zPick{position:fixed;inset:0;z-index:200;background:rgba(10,6,40,.55);display:flex;align-items:flex-end;justify-content:center}#zPick[hidden]{display:none}#zPick .zbox{background:#fff;color:#17152a;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;border-radius:20px 20px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}@media(min-width:600px){#zPick{align-items:center}#zPick .zbox{border-radius:20px}}#zPick .zhead{display:flex;justify-content:space-between;align-items:center;font-size:20px}#zPick .zx{width:44px;height:44px;border:0;background:#f3f3f7;border-radius:12px;font-size:24px;color:#17152a;cursor:pointer}#zPick p{margin:4px 0 12px;font-size:14px;color:#555}#zPick .zgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}#zPick .zgrid button,#zPick .zoth{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:10px 12px;border:1.5px solid #cfcfd8;border-radius:12px;background:#fff;color:#17152a;font:inherit;font-size:16px;cursor:pointer}#zPick .zgrid b{color:#15803d;white-space:nowrap}#zPick .zgrid button[aria-pressed=true]{border-color:#15803d;background:#eafaf0}#zPick .zoth{width:100%;margin-top:8px;background:#fff8e1;border-color:#d99a00}[data-zopen]{font:inherit;font-weight:700;cursor:pointer}.zl [data-zopen]{border:0;background:none;color:#1846c7;text-decoration:underline;padding:8px 4px}.zbtn{display:block;width:100%;min-height:50px;margin:8px 0 14px;border:2px solid #15803d;border-radius:12px;background:#eafaf0;color:#14391f;font-size:17px!important}</style>
+<div id="zPick" role="dialog" aria-modal="true" aria-labelledby="zPickT" hidden><div class="zbox"><div class="zhead"><b id="zPickT">לאן המשלוח?</b><button type="button" class="zx" aria-label="סגירה">×</button></div><div class="zlist"><p>המחיר לכל ההזמנה, לא לכל מוצר.</p><div class="zgrid"></div><button type="button" class="zoth" data-zo><span>יישוב אחר</span><b>בתיאום מראש</b></button></div><div class="zask" role="alert" hidden><b>מיקום זה למשלוח בתיאום מראש</b><p>שלחו הזמנה עם שם היישוב, ונחזור אליכם.</p><button type="button" data-zok>הבנתי</button></div></div></div>
+<style>#zPick .zask{text-align:center;padding:18px 0 6px}#zPick .zask b{font-size:21px;line-height:1.4}#zPick .zask p{font-size:16px}#zPick .zask button{width:100%;min-height:50px;border:0;border-radius:12px;background:#15803d;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer}#zPick [hidden]{display:none}#zPick{position:fixed;inset:0;z-index:200;background:rgba(10,6,40,.55);display:flex;align-items:flex-end;justify-content:center}#zPick[hidden]{display:none}#zPick .zbox{background:#fff;color:#17152a;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;border-radius:20px 20px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}@media(min-width:600px){#zPick{align-items:center}#zPick .zbox{border-radius:20px}}#zPick .zhead{display:flex;justify-content:space-between;align-items:center;font-size:20px}#zPick .zx{width:44px;height:44px;border:0;background:#f3f3f7;border-radius:12px;font-size:24px;color:#17152a;cursor:pointer}#zPick p{margin:4px 0 12px;font-size:14px;color:#555}#zPick .zgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}#zPick .zgrid button,#zPick .zoth{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:10px 12px;border:1.5px solid #cfcfd8;border-radius:12px;background:#fff;color:#17152a;font:inherit;font-size:16px;cursor:pointer}#zPick .zgrid b{color:#15803d;white-space:nowrap}#zPick .zgrid button[aria-pressed=true]{border-color:#15803d;background:#eafaf0}#zPick .zoth{width:100%;margin-top:8px;background:#fff8e1;border-color:#d99a00}[data-zopen]{font:inherit;font-weight:700;cursor:pointer}.zl [data-zopen]{border:0;background:none;color:#1846c7;text-decoration:underline;padding:8px 4px}.zbtn{display:block;width:100%;min-height:50px;margin:8px 0 14px;border:2px solid #15803d;border-radius:12px;background:#eafaf0;color:#14391f;font-size:17px!important}</style>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
   <div class="panel cartp">
@@ -1461,11 +1461,12 @@ const nz=t=>t.replace(/["'׳״()]/g,"").replace(/[-־\s]+/g," ").replace(/יי/g
 const CRT=p=>["scoot","kscoot","escoot"].includes(p.cat)||p.id==="9143167"||p.brand==="STARPLAY"||p.brand==="DERBY"||p.id==="9663361";
 P.forEach(p=>{if(CRT(p))p.feats=[...p.feats,"מגיע בקרטון"];});
 const ZONES=[[10,"להבים"],[30,"גבעות בר|שובל|בית קמה|דביר|להב|עומר|מיתר|סנסנה|כרמית|אשכולות|באר שבע"]];
+const ZSTD=30; /* המחיר שמוצג ליד "משלוח" לפני שנבחר יישוב */
 const ZP=Object.fromEntries(ZONES.flatMap(([v,s])=>s.split("|").map(n=>[nz(n),v])));ZP["בש"]=ZP["באר שבע"];
 const ZON=p=>!p.ship&&!/^INTEX$/i.test(p.brand||"")&&(p.cat!=="cars"||/^(ספק כוח|מצבר)/.test(p.name));
 const zCity=()=>document.getElementById("cty").value.trim();
 const zVal=()=>ZP[nz(zCity()).trim()]??null;
-const oTxt=o=>!o.z?ov(o.v):!zCity()?"לפי יישוב":zVal()===null?"בתיאום":nis(zVal())+" לכל ההזמנה";
+const oTxt=o=>!o.z?ov(o.v):!zCity()?(zOther?"בתיאום":nis(ZSTD)):zVal()===null?"בתיאום":nis(zVal())+" לכל ההזמנה";
 function SUM(){let t=0,s=0,ask=false,z=false;cart.forEach(c=>{const p=P.find(x=>x.id===c.id),o=cAdj(p,optOf(p,c.o));t+=(p.price||0)*c.q;if(o.z)z=true;else if(o.v===null)ask=true;else s+=o.v;});
   const need=z&&!zCity(),zv=z?zVal():null;if(zv!==null)s+=zv;else if(z&&!need)ask=true;return {t,s,ask,z,need,zv};}
 /* שורה ברורה מתחת ליישוב: מחיר המשלוח והסכום הכולל. done=סיים להקליד */
@@ -1475,21 +1476,23 @@ function zMsg(done){const m=document.getElementById("zMsg"),{t,s,ask,z,zv}=SUM()
   const arr=cart.some(k=>{const o=optOf(P.find(x=>x.id===k.id),k.o);return o.k==="del"&&!o.z&&o.v===null;});
   if(!c||!cart.length||!(z||arr)||((!z||zv===null)&&!done)){m.hidden=true;return;}
   const ok=z&&zv!==null;m.className="zmsg"+(ok?"":" ask");
+  if(z&&!ok){m.innerHTML=`<b>🚚 מיקום זה למשלוח בתיאום מראש</b><br><small>נחזור אליכם עם מחיר המשלוח לפני התשלום.</small>`;m.hidden=false;return;}
   m.innerHTML=`<div><span>🚚 משלוח ל${esc(c)}</span><b>${ok?nis(zv):"בתיאום מראש"}</b></div>${ok?`<div><span>סה"כ לתשלום</span><b>${nis(t+s)}</b></div>${nz(c).trim()==="להבים"&&cart.some(k=>{const p=P.find(x=>x.id===k.id);return PEDB(p)&&optOf(p,k.o).k==="del";})?`<div class="zasm">🚲 האופניים מגיעים מורכבים 💯</div>`:""}${arr?"<small>יש בסל רכב שהמשלוח שלו בתיאום מראש, ומחירו לא כלול בסכום.</small>":""}`:"<small>נחזור אליכם עם מחיר המשלוח לפני התשלום.</small>"}`;m.hidden=false;}
 /* לוחצים "משלוח" וקופצת רשימת היישובים עם המחירים */
 let zOther=false,zFrom=null;
-const zLab=()=>zCity()?(zVal()===null?"בתיאום מראש":nis(zVal())):zOther?"בתיאום מראש":"לפי יישוב";
+const zLab=()=>zCity()?(zVal()===null?"בתיאום מראש":nis(zVal())):zOther?"בתיאום מראש":nis(ZSTD);
 function zSync(){const b=document.querySelector("#sheet .zlab"),l=document.querySelector("#sheet .zl");if(!b)return;b.textContent=zLab();
   const on=!!document.querySelector("#sheet input[data-z]:checked"),c=zCity();l.hidden=!on;
   if(on)l.innerHTML=(c?`משלוח ל<b>${esc(c)}</b>: ${zVal()===null?"בתיאום מראש":nis(zVal())+" לכל ההזמנה"}`:zOther?"יישוב אחר: בתיאום מראש. את שם היישוב כותבים בסל.":"עוד לא נבחר יישוב")+` <button type="button" data-zopen>${c||zOther?"החלפת יישוב":"בחירת יישוב"}</button>`;}
 function zOpen(from){zFrom=from;const d=document.getElementById("zPick"),c=nz(zCity()).trim();
   d.querySelector(".zgrid").innerHTML=ZONES.flatMap(([v,s])=>s.split("|").map(n=>`<button type="button" data-zc="${n}" aria-pressed="${nz(n)===c}"><span>${n}</span><b>${nis(v)}</b></button>`)).join("");
-  d.hidden=false;d.querySelector(".zbox").scrollTop=0;d.querySelector(".zx").focus({preventScroll:true});}
+  d.querySelector(".zlist").hidden=false;d.querySelector(".zask").hidden=true;d.hidden=false;d.querySelector(".zbox").scrollTop=0;d.querySelector(".zx").focus({preventScroll:true});}
 function zClose(){document.getElementById("zPick").hidden=true;zSync();}
 document.getElementById("zPick").addEventListener("click",e=>{const i=document.getElementById("cty"),b=e.target.closest("button");
   if(!b){if(e.target.id==="zPick")zClose();return;}
   if(b.dataset.zc){i.value=b.dataset.zc;zOther=false;i.dispatchEvent(new Event("change"));zClose();return;}
-  if(b.dataset.zo!==undefined){zOther=true;if(zVal()!==null){i.value="";i.dispatchEvent(new Event("change"));}zClose();if(zFrom==="cart")i.focus();return;}
+  if(b.dataset.zo!==undefined){zOther=true;if(zVal()!==null){i.value="";i.dispatchEvent(new Event("change"));}else if(cartEl.classList.contains("open"))drawCart();zSync();const d=document.getElementById("zPick");d.querySelector(".zlist").hidden=true;d.querySelector(".zask").hidden=false;d.querySelector("[data-zok]").focus();return;}
+  if(b.dataset.zok!==undefined){zClose();if(zFrom==="cart")i.focus();return;}
   zClose();});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElementById("zPick").hidden){e.stopImmediatePropagation();zClose();}},true);
 document.addEventListener("click",e=>{const o=e.target.closest("[data-zopen]");if(o){zOpen(o.closest("#cart")?"cart":"page");return;}
