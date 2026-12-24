@@ -1458,18 +1458,19 @@ const TREE=[["all","הכל",[]],
  ["yard","נדנדות ומגלשות",[["swing","נדנדות ומגלשות"]]],
  ["fit","ציוד כושר",[["cardio","הליכונים ואליפטיקל"],["power","מולטי טריינר ומתקנים"],["bench","ספות כושר"],["wt","משקולות"],["facc","אביזרים"]]],
  ["gh","שערים וסלים",[["hoop","מתקני סל"],["goal","שערי כדורגל"]]],
- ["ride","אופניים וקורקינטים",[["connect","PREMIUM אלומיניום","אופני PREMIUM אלומיניום"],["branded","ממותגות","אופניים ממותגות"],["vint","וינטג׳","אופני וינטג׳"],["scoot","קורקינטי Grow","קורקינטי פעלולים Grow"],["escoot","קורקינטים חשמליים"],["kscoot","קורקינטים לילדים"]]],
+ ["ride","אופניים וקורקינטים",[["connect","PREMIUM אלומיניום","אופני PREMIUM אלומיניום"],["branded","ממותגות","אופניים ממותגות"],["vint","וינטג׳","אופני וינטג׳"],["scoot","קורקינטי Grow","קורקינטי פעלולים Grow"],["escoot","קורקינטים חשמליים"],["kick","קורקינטים 2 ב-1","קורקינטים 2 ב-1, ישיבה ועמידה"],["kscoot","קורקינטים לילדים"]]],
  ["cars","רכבים ממונעים",[["car","מכוניות וג'יפים"],["atv","טרקטורונים"],["buggy","באגי וקארטינג"],["moto","אופנועים"],["bimba","בימבות"],["power6","מטענים ומצברים"]]]];
 const TY=p=>{const c=p.cat,n=p.name;
  if(c==="bike")return p.vint?"vint":/קונקט/.test(n)?"connect":"branded";
  if(c==="out"||c==="in")return "tt";
  if(c==="yard")return "swing";
+ if(c==="kscoot")return p.brand==="Scoot and Ride"?"kick":"kscoot";
  if(c==="wt")return /^חגורה/.test(n)?"facc":"wt";
  if(c==="fit")return /^(הליכון|אליפטיקל|אופני כושר)/.test(n)?"cardio":/^ספ[תה] /.test(n)?"bench":/^(מולטי טריינר|כלוב כוח|מתקן (מתח|מקבילים|היפוך)|מתח לקיר|מכשיר לחיטוב)/.test(n)?"power":"facc";
  if(c==="cars")return /^(ספק|מצבר)/.test(n)?"power6":/^בימבה/.test(n)?"bimba":/^אופנוע/.test(n)?"moto":/^טרקטורון/.test(n)?"atv":/באגי|קארטינג|קרטינג|^רכב שטח/.test(n)?"buggy":"car";
  return c;};
 /* לשוניות בתפריט העליון שמאחדות שני סוגים */
-const MIX={brvint:["branded","vint"],scoots:["scoot","escoot","kscoot"]};
+const MIX={brvint:["branded","vint"],scoots:["scoot","escoot","kick","kscoot"]};
 const PAR={},SUBI={};TREE.forEach(([k,,s])=>s.forEach(([x],i)=>{PAR[x]=k;SUBI[x]=Object.keys(SUBI).length;}));
 const LBL = {out:"לחוץ", in:"לבית", acc:"כיסוי", tramp:"טרמפולינה", foos:"כדורגל שולחן", hockey:"הוקי אוויר", poker:"פוקר", pool:"ביליארד", goal:"שער כדורגל", hoop:"מתקן סל", fit:"ציוד כושר", wt:"משקולות", yard:"משחקי חצר", bike:"אופניים", scoot:"קורקינטים", kscoot:"קורקינטים לילדים", escoot:"קורקינטים חשמליים"};
 const CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
