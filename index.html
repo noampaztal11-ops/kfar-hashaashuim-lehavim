@@ -1452,8 +1452,8 @@ const DTERMS = ["אספקה עד 7 ימי עסקים.","הרכבה בקומת ק
 P.forEach(p => { p.price = PRICE[p.id]||0; p.ship = SHIPO[p.id]||null; if(SKUFIX[p.id]) p.sku = SKUFIX[p.id]; });
 /* מוצרים בלי מוביל קבוע: מחיר ומועד המשלוח בתיאום מראש */
 const ARR = p => ["bike","scoot","kscoot","escoot","cars"].includes(p.cat)||p.brand==="DERBY";
-/* אופניים, קורקינטים וטרמפולינות דרבי: אספקה 7 ימי עסקים ומשלוח אקספרס */
-const D7 = p => ["bike","scoot","kscoot","escoot"].includes(p.cat)||p.brand==="DERBY";
+/* אופניים, קורקינטים, טרמפולינות דרבי, בית משחק ושולחן פיקניק: אספקה 7 ימי עסקים ומשלוח אקספרס */
+const D7 = p => ["bike","scoot","kscoot","escoot"].includes(p.cat)||p.brand==="DERBY"||p.brand==="STARPLAY";
 const RKT = p => ["out","in"].includes(p.cat) && (p.inc||[]).some(x=>x.includes("מחבט"));
 const nis = n => { n=Math.round(n*100)/100; return n.toLocaleString("en-US",Number.isInteger(n)?{}:{minimumFractionDigits:2,maximumFractionDigits:2})+" ₪"; };
 const ASKA=["out","in","poker","pool","fit","goal"];
@@ -1674,7 +1674,7 @@ function openP(p){
        <div class="box"><h3>מפרט</h3><ul>${p.feats.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
        ${(p.dims||DIMS).length?`<div class="box"><h3>מידות</h3><dl class="dims">${(p.dims||DIMS).map(g=>`<dt class="sub">${esc(g.t)}</dt>${g.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}`).join("")}</dl></div>`:""}
        ${p.inc.length?`<div class="box"><h3>מה כלול</h3><ul>${p.inc.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
-       <div class="box ship"><h3>חשוב לדעת על ההובלה</h3><ul>${(D7(p)&&!["bike","tramp"].includes(p.cat)?["אספקה: 7 ימי עסקים.","אפשר גם לאסוף מהסניף בלהבים."]:ARR(p)?[D7(p)?"אספקה: 7 ימי עסקים.":ZON(p)?"מועד המשלוח בתיאום מראש.":"משלוח בתיאום מראש.",...DTERMS.slice(1)]:p.dlv?["אספקה: "+p.dlv+".",...DTERMS.slice(1)]:DTERMS).filter(t=>!CRT(p)||!t.startsWith("הרכבה")).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+       <div class="box ship"><h3>חשוב לדעת על ההובלה</h3><ul>${(D7(p)&&!["bike","tramp","yard"].includes(p.cat)?["אספקה: 7 ימי עסקים.","אפשר גם לאסוף מהסניף בלהבים."]:ARR(p)?[D7(p)?"אספקה: 7 ימי עסקים.":ZON(p)?"מועד המשלוח בתיאום מראש.":"משלוח בתיאום מראש.",...DTERMS.slice(1)]:p.dlv?["אספקה: "+p.dlv+".",...DTERMS.slice(1)]:DTERMS).filter(t=>!CRT(p)||!t.startsWith("הרכבה")).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
        ${p.war.length?`<div class="box"><h3>אחריות</h3><ul>${p.war.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
        <div class="warn"><b>חשוב לדעת</b>${p.warn.map(w=>`<p>${esc(w)}</p>`).join("")}<p>התמונות להמחשה בלבד.</p>${PEDB(p)?"<p>* במשלוח ליישובים אחרים (מחוץ ללהבים): האופניים מגיעים מורכבים 95%. נשאר לחבר פדלים ופעמון, ליישר את ההגה ולהדק היטב. צריך עזרה? אנחנו זמינים בטלפון.</p>":""}</div>
      </div>
