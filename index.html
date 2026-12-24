@@ -386,7 +386,7 @@ body>section.contact{border-radius:0 0 28px 28px}
 </style>
 <section class="cat band" id="catalog">
   <div class="wrap">
-    <div class="head"><h2>הקטלוג שלנו</h2><span class="count" id="count"></span></div>
+    <div class="head"><h2>הקטלוג שלנו</h2><div class="pacts"><span class="count" id="count"></span><button type="button" class="shr" id="shareC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.1M8.6 13.4l6.8 4.1"/></svg><span>שיתוף</span></button></div></div>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
     <p class="more">מחפשים דגם אחר? <a href="tel:088556682">התקשרו אלינו ונשיג</a></p>
@@ -643,7 +643,7 @@ body>header.top,body>section{max-width:1680px!important}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="pTitle">
   <div class="panel">
-    <div class="phead"><span>כפר השעשועים סניף להבים · פרטי המוצר</span><button class="close" id="closeBtn" aria-label="סגירה">×</button></div>
+    <div class="phead"><span>כפר השעשועים סניף להבים · פרטי המוצר</span><div class="pacts"><button type="button" class="shr" id="shareP" aria-label="שיתוף המוצר"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.1M8.6 13.4l6.8 4.1"/></svg>שיתוף</button><button class="close" id="closeBtn" aria-label="סגירה">×</button></div></div>
     <div id="pContent"></div>
   </div>
 </div>
@@ -1505,7 +1505,7 @@ function drawGrid(){
   const list = P.filter(p=>{const t=TY(p);return cur==="all"||PAR[t]===cur||sel.includes(t)||(cur==="slide"&&p.cat==="yard"&&/מגלש/.test(p.name));}).sort((x,y)=>SUBI[TY(x)]-SUBI[TY(y)]||RK(x)-RK(y));
   const cnt={};list.forEach(p=>{const t=TY(p);cnt[t]=(cnt[t]||0)+1;});const many=cur!=="slide"&&Object.keys(cnt).length>1;let pS="",pT="";
   const sec=p=>{if(!many)return "";const t=TY(p),k=PAR[t],n=TREE.find(x=>x[0]===k);let h="";if(cur==="all"&&k!==pS){pS=k;h+=`<div class="gsec" role="heading" aria-level="3">${esc(n[1])}</div>`;}if(t!==pT&&n[2].length>1){pT=t;h+=`<div class="gsub" role="heading" aria-level="${cur==="all"?4:3}">${esc((x=>x[2]||x[1])(n[2].find(x=>x[0]===t)))}<small>${cnt[t]}</small></div>`;}return h;};
-  document.getElementById("count").textContent = `${list.length} מוצרים`;document.querySelectorAll(".nav a[data-chip]").forEach(x=>x.classList.toggle("on",x.dataset.chip===cur));{const h=document.querySelector(".hdr");if(h)document.documentElement.style.setProperty("--hh",(h.offsetHeight-40)+"px");}
+  document.getElementById("count").textContent = `${list.length} מוצרים`;document.getElementById("shareC").setAttribute("aria-label","שיתוף הקטגוריה: "+(node[0]==="all"?"כל המוצרים":node[1]));document.querySelectorAll(".nav a[data-chip]").forEach(x=>x.classList.toggle("on",x.dataset.chip===cur));{const h=document.querySelector(".hdr");if(h)document.documentElement.style.setProperty("--hh",(h.offsetHeight-40)+"px");}
   grid.innerHTML = list.map(p=>sec(p)+`
    <article class="card">
      <a class="pic" href="#p-${p.id}" aria-label="${esc(p.name)}${p.video?" – כולל סרטון":""}${ORIG[p.id]?" – מבצע":""} – לכל הפרטים"><img src="${esc(p.colors&&!p.vlab?p.colors[CSEL[p.id]||0].imgs[0]:p.imgs[0])}" alt="${esc(p.name)}" loading="lazy">${p.video?`<span class="vbadge">▶ כולל סרטון</span>`:""}${ORIG[p.id]?`<span class="sribbon">מבצע</span>`:""}<img class="clogo" src="img/logo-tile.png" alt="כפר השעשועים להבים">${p.blogo?`<img class="blogo" src="${esc(p.blogo)}" alt="${esc(p.brand)}">`:""}</a>
@@ -1554,7 +1554,7 @@ function openP(p){
      </div>
    </div>`;
   sheet.classList.add("open"); document.body.style.overflow="hidden"; sheet.scrollTop=0;
-  lastFocus = document.activeElement; document.getElementById("closeBtn").focus();
+  sheet.dataset.pid=p.id; lastFocus = document.activeElement; document.getElementById("closeBtn").focus();
   const gal = document.getElementById("gal"), th=[...document.querySelectorAll("#thumbs button")];
   th.forEach((b,i)=>b.onclick=()=>gal.children[i].scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"}));
   gal.addEventListener("scroll",()=>{const i=Math.round(Math.abs(gal.scrollLeft)/gal.clientWidth); th.forEach((b,k)=>b.setAttribute("aria-current",k===i));},{passive:true});
@@ -1570,7 +1570,18 @@ function openP(p){
 function hideSheet(){ sheet.classList.remove("open"); document.body.style.overflow=""; }
 function closeP(){ hideSheet(); if(location.hash.startsWith("#p-")) history.replaceState(null,"",location.pathname+location.search+"#catalog"); lastFocus?.focus?.(); }
 function route(){ const m=location.hash.match(/^#p-(\d+)$/); const p=m&&P.find(x=>x.id===m[1]); if(p) openP(p); else if(sheet.classList.contains("open")) hideSheet(); }
-addEventListener("hashchange", route); route();
+/* קישור ישיר לקטגוריה, למשל #c-fit */
+const catOk=k=>TREE.some(t=>t[0]===k)||!!PAR[k]||!!MIX[k];
+function catRoute(){const m=location.hash.match(/^#c-(\w+)$/);if(!m||!catOk(m[1]))return;cur=m[1];drawGrid();const go=()=>{if(location.hash===m[0])document.getElementById("catalog").scrollIntoView({behavior:"instant",block:"start"});};go();if(document.readyState!=="complete")addEventListener("load",()=>setTimeout(go,50),{once:true});}
+addEventListener("hashchange", route); addEventListener("hashchange", catRoute); route(); catRoute();
+const SITE="https://kfar-hashaashuim-lehavim.com/";
+const catName=k=>{const t=TREE.find(x=>x[0]===k);if(t)return k==="all"?"כל המוצרים":t[1];return (MIX[k]||[k]).map(x=>{const n=TREE.find(t=>t[0]===PAR[x])[2].find(y=>y[0]===x);return n[2]||n[1];}).join(" ו");};
+async function shareIt(name,hash){const url=SITE+hash,text=name+" – כפר השעשועים להבים";
+  if(navigator.share){try{await navigator.share({title:text,text,url});return;}catch(e){if(e&&e.name==="AbortError")return;}}
+  try{await navigator.clipboard.writeText(text+"\n"+url);showToast("הקישור הועתק, אפשר להדביק בכל מקום");}
+  catch(e){window.open("https://wa.me/?text="+encodeURIComponent(text+"\n"+url),"_blank","noopener");}}
+document.getElementById("shareP").onclick=()=>{const p=P.find(x=>x.id===sheet.dataset.pid);if(p)shareIt(p.name,"#p-"+p.id);};
+document.getElementById("shareC").onclick=()=>shareIt(catName(cur),cur==="all"?"#catalog":"#c-"+cur);
 document.getElementById("closeBtn").onclick = closeP;
 sheet.addEventListener("click", e=>{ if(e.target===sheet) closeP(); });
 addEventListener("keydown", e=>{ if(!sheet.classList.contains("open")) return; if(e.key==="Escape") closeP(); if(e.key==="ArrowLeft") document.getElementById("gal")?._step(1); if(e.key==="ArrowRight") document.getElementById("gal")?._step(-1); });
@@ -1651,6 +1662,7 @@ addEventListener("claude:export", e => e.detail.setRows("#grid", P.map(p => ({"�
 #a11y details summary{cursor:pointer;list-style:revert}#a11y details p,#a11y details li{margin:6px 0}#a11y ul{padding-inline-start:22px;margin:4px 0}#a11y bdi{white-space:nowrap}#a11y{padding-inline:16px}.hdr .tel small.lbl{opacity:1!important}.pprice>small,#sheet .pprice small{color:#666!important}
 .ctabs,.csubs{gap:5px!important}.csubs{margin-top:8px!important;padding-top:8px!important}.ctab,.csub{flex:0 0 auto!important;min-height:32px!important;padding:0 11px!important;font-size:13px!important}
 @media(max-width:520px){.ctabs,.csubs{gap:5px 4px!important}.ctab,.csub{min-height:28px!important;padding:0 7px!important;font-size:12px!important}}
-.csubs{margin-top:2px!important;padding-top:0!important;border-top:0!important;gap:4px 3px!important}.csubs .csub{min-height:24px!important;height:24px!important;padding:0 6px!important;font-size:11px!important;line-height:1!important;border-radius:5px!important;border-color:#e2dfd0!important}</style><script>(function(){var b=document.getElementById("mqPause");if(!b)return;b.addEventListener("click",function(){window.mqStop=!window.mqStop;b.setAttribute("aria-pressed",window.mqStop?"true":"false");b.setAttribute("aria-label",window.mqStop?"הפעלת תנועת הסרגל":"עצירת תנועת הסרגל");b.textContent=window.mqStop?"▶":"❚❚";});})();</script>
+.csubs{margin-top:2px!important;padding-top:0!important;border-top:0!important;gap:4px 3px!important}.csubs .csub{min-height:24px!important;height:24px!important;padding:0 6px!important;font-size:11px!important;line-height:1!important;border-radius:5px!important;border-color:#e2dfd0!important}
+.pacts{display:flex;align-items:center;gap:8px;flex:0 0 auto}.shr{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #cfcfd8;border-radius:10px;background:#fff;color:#17152a;font:600 14px Rubik,Arial,sans-serif;cursor:pointer;white-space:nowrap}.shr span{font:inherit!important;color:inherit!important}.shr svg{width:17px;height:17px;flex:none}.phead .shr{min-height:44px}.cat .head{flex-wrap:nowrap!important;align-items:center!important;gap:8px!important}.cat .head .shr{min-height:32px;padding:0 10px;font-size:13px}.cat .count{font-size:14px;white-space:nowrap}</style><script>(function(){var b=document.getElementById("mqPause");if(!b)return;b.addEventListener("click",function(){window.mqStop=!window.mqStop;b.setAttribute("aria-pressed",window.mqStop?"true":"false");b.setAttribute("aria-label",window.mqStop?"הפעלת תנועת הסרגל":"עצירת תנועת הסרגל");b.textContent=window.mqStop?"▶":"❚❚";});})();</script>
 </body>
 </html>
