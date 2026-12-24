@@ -666,10 +666,11 @@ body>header.top,body>section{max-width:1680px!important}
       <div id="cartList"></div>
       <form id="ordForm" novalidate>
         <div class="cty"><label>יישוב *<input name="city" id="cty" autocomplete="off" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ctyL"></label><ul id="ctyL" role="listbox" aria-label="יישובים" hidden></ul></div>
+        <div class="zmsg" id="zMsg" role="status" hidden></div>
+        <label>רחוב ומספר בית *<input name="street" autocomplete="street-address" required></label>
         <label>שם מלא *<input name="name" autocomplete="name" required></label>
         <label>טלפון *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05X-XXXXXXX"></label>
-        <label>רחוב ומספר בית *<input name="street" autocomplete="street-address" required></label>
-<style>.cty{position:relative}.cty ul{position:absolute;z-index:5;inset-inline:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:#fff;border:1.5px solid #cfcfd8;border-radius:12px;box-shadow:0 12px 28px rgba(10,6,40,.2);max-height:238px;overflow-y:auto;overscroll-behavior:contain}.cty ul[hidden]{display:none}.cty li{padding:11px 12px;border-radius:8px;font-size:16px;line-height:1.3;color:#17152a;cursor:pointer}.cty li b{font-weight:800}.cty li[aria-selected=true],.cty li:hover{background:#eef2ff}</style>
+<style>.zmsg{background:#eafaf0;border:2px solid #16803c;border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#14391f;font-size:16px;line-height:1.5}.zmsg[hidden]{display:none}.zmsg div{display:flex;justify-content:space-between;gap:12px}.zmsg div b{font-size:19px;white-space:nowrap}.zmsg.ask{background:#fff8e1;border-color:#d99a00;color:#4a3500}.cty{position:relative}.cty ul{position:absolute;z-index:5;inset-inline:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:#fff;border:1.5px solid #cfcfd8;border-radius:12px;box-shadow:0 12px 28px rgba(10,6,40,.2);max-height:238px;overflow-y:auto;overscroll-behavior:contain}.cty ul[hidden]{display:none}.cty li{padding:11px 12px;border-radius:8px;font-size:16px;line-height:1.3;color:#17152a;cursor:pointer}.cty li b{font-weight:800}.cty li[aria-selected=true],.cty li:hover{background:#eef2ff}</style>
         <label>הערות (קומה, שעות נוחות, הרכבה...)<textarea name="notes" rows="3"></textarea></label>
         <p class="err" id="ordErr" hidden></p>
         <button class="btn wa big" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>שליחת ההזמנה</button>
@@ -1461,6 +1462,12 @@ const zVal=()=>ZP[nz(zCity()).trim()]??null;
 const oTxt=o=>!o.z?ov(o.v):!zCity()?"לפי יישוב":zVal()===null?"בתיאום":nis(zVal())+" לכל ההזמנה";
 function SUM(){let t=0,s=0,ask=false,z=false;cart.forEach(c=>{const p=P.find(x=>x.id===c.id),o=cAdj(p,optOf(p,c.o));t+=(p.price||0)*c.q;if(o.z)z=true;else if(o.v===null)ask=true;else s+=o.v;});
   const need=z&&!zCity(),zv=z?zVal():null;if(zv!==null)s+=zv;else if(z&&!need)ask=true;return {t,s,ask,z,need,zv};}
+/* שורה ברורה מתחת ליישוב: מחיר המשלוח והסכום הכולל. done=סיים להקליד */
+function zMsg(done){const m=document.getElementById("zMsg"),{t,s,ask,z,zv}=SUM(),c=zCity();
+  const arr=cart.some(k=>{const o=optOf(P.find(x=>x.id===k.id),k.o);return o.k==="del"&&!o.z&&o.v===null;});
+  if(!c||!cart.length||!(z||arr)||((!z||zv===null)&&!done)){m.hidden=true;return;}
+  const ok=z&&zv!==null;m.className="zmsg"+(ok?"":" ask");
+  m.innerHTML=`<div><span>🚚 משלוח ל${esc(c)}</span><b>${ok?nis(zv):"בתיאום מראש"}</b></div>${ok?`<div><span>סה"כ לתשלום</span><b>${nis(t+s)}</b></div>${arr?"<small>יש בסל רכב שהמשלוח שלו בתיאום מראש, ומחירו לא כלול בסכום.</small>":""}`:"<small>נחזור אליכם עם מחיר המשלוח לפני התשלום.</small>"}`;m.hidden=false;}
 function OPTS(p){
   const o=[{k:"pick",l:(p.cat==="bike"||p.cat==="scoot"||p.cat==="kscoot"||p.cat==="escoot")?"איסוף מהסניף בלהבים":"איסוף מהחנות בלהבים",v:0}];
   if(p.asmOnly&&p.ship){return [{k:"del",l:"הובלה והרכבה",v:num(p.ship.d)}];}
@@ -1683,6 +1690,7 @@ const cAdj=(p,o)=>o;
 /* הצעת כיסוי בתוך הסל כשיש שולחן פינג פונג ועדיין אין כיסוי */
 const covOffer=()=>{if(cart.some(c=>P.find(x=>x.id===c.id).cat==="acc"))return "";const L=[...new Set(cart.flatMap(c=>COVERS(P.find(x=>x.id===c.id))))];return L.length?`<div class="covx" role="group" aria-label="כיסוי לשולחן"><h4>כיסוי לשולחן</h4>${L.map(c=>covRow(c)).join("")}</div>`:"";};
 function drawCart(){
+  zMsg(true);
   const L=document.getElementById("cartList");
   if(!cart.length){L.innerHTML='<p class="cempty">הסל ריק כרגע. הוסיפו מוצרים מהקטלוג 🙂</p>';document.getElementById("ordForm").hidden=true;return;}
   document.getElementById("ordForm").hidden=false;
@@ -1706,7 +1714,7 @@ const i=document.getElementById("cty"),l=document.getElementById("ctyL"),box=car
 const hide=()=>{l.hidden=true;box.style.paddingBottom="";on=-1;i.setAttribute("aria-expanded","false");i.removeAttribute("aria-activedescendant");};
 const mark=n=>{on=n;[...l.children].forEach((x,k)=>x.setAttribute("aria-selected",k===n));const x=l.children[n];if(x){i.setAttribute("aria-activedescendant",x.id);x.scrollIntoView({block:"nearest"});}};
 const pick=n=>{i.value=R[n];hide();zUpd();};
-let zk="";const zUpd=()=>{const k=zCity()?String(zVal()):"";if(k!==zk){zk=k;const y=i.getBoundingClientRect().top;drawCart();box.scrollTop+=i.getBoundingClientRect().top-y;}};i.addEventListener("input",zUpd);i.addEventListener("change",zUpd);
+let zk="";const zUpd=e=>{const k=zCity()?String(zVal()):"";if(k!==zk){zk=k;const y=i.getBoundingClientRect().top;drawCart();box.scrollTop+=i.getBoundingClientRect().top-y;}zMsg(!e||e.type==="change");};i.addEventListener("input",zUpd);i.addEventListener("change",zUpd);
 const show=()=>{const q=nz(i.value).replace(/ $/,"");if(!q){hide();return;}
   const a=[],b=[];K.forEach((k,n)=>{if(k.startsWith(q))a.push(C[n]);else if(k.includes(" "+q))b.push(C[n]);});
   for(const k in AL)if(q.length>3&&k.startsWith(q))a.push(AL[k]);
@@ -1724,13 +1732,13 @@ i.addEventListener("keydown",e=>{if(l.hidden)return;const n=R.length;
 const MAIL_URL="https://script.google.com/macros/s/AKfycbxNZrCrppR3SJio5h2DEEfa3ELmTg47-y1W5pAJ7m2B_ugBnG9PQyty6Hjf59CPGSREkA/exec";let lastMail="";
 document.getElementById("ordForm").addEventListener("submit",e=>{
   e.preventDefault();const f=e.target, v=k=>f.elements[k].value.trim(), err=document.getElementById("ordErr");
-  const miss=[["name","שם מלא"],["phone","טלפון"],["street","רחוב ומספר בית"],["city","יישוב"]].filter(([k])=>!v(k)).map(x=>x[1]);
+  const miss=[["city","יישוב"],["street","רחוב ומספר בית"],["name","שם מלא"],["phone","טלפון"]].filter(([k])=>!v(k)).map(x=>x[1]);
   const ph=v("phone").replace(/[^0-9+]/g,"");
   if(miss.length){err.textContent="חסר: "+miss.join(", ");err.hidden=false;return;}
   if(!/^(\+972|0)\d{8,9}$/.test(ph)){err.textContent="מספר הטלפון לא נראה תקין";err.hidden=false;return;}
   err.hidden=true;
   const lines=cart.map((c,i)=>{const p=P.find(x=>x.id===c.id);const o=cAdj(p,optOf(p,c.o));const vv=c.c&&p.colors?p.colors.find(x=>x.n===c.c):null;return `${i+1}. ${p.name}${c.c?" – "+(p.vlab||"צבע")+": "+c.c:""} (מק"ט ${vv&&vv.sku||p.sku}) × ${c.q}`+(p.price?` – ${nis(p.price*c.q)}`:"")+`\n   ${o.k==="pick"?"🏬":o.k==="del"?"🚚":"🔧"} ${o.l}${o.z?"":": "+ov(o.v)}`;});
-  const msg=["היי כפר השעשועים להבים,","אשמח להזמין:","",...lines,(()=>{const {t,s,ask,z,zv}=SUM();return (z?"🚚 משלוח ל"+v("city")+": "+(zv===null?"בתיאום":nis(zv))+"\n":"")+"סה\"כ לתשלום: "+nis(t+s)+(ask?" (+ הובלה/הרכבה בתיאום)":"");})(),"","שם: "+v("name"),"טלפון: "+v("phone"),"כתובת: "+v("street")+", "+v("city")].concat(v("notes")?["הערות: "+v("notes")]:[]).join("\n");
+  const msg=["היי כפר השעשועים להבים,","אשמח להזמין:","",...lines,(()=>{const {t,s,ask,z,zv}=SUM();return (z?"🚚 משלוח ל"+v("city")+": "+(zv===null?"בתיאום":nis(zv))+"\n":"")+"סה\"כ לתשלום: "+nis(t+s)+(ask?" (+ הובלה/הרכבה בתיאום)":"");})(),"","שם: "+v("name"),"טלפון: "+v("phone"),"כתובת: "+v("city")+", "+v("street")].concat(v("notes")?["הערות: "+v("notes")]:[]).join("\n");
   if(msg!==lastMail){lastMail=msg;try{fetch(MAIL_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:v("name"),phone:ph,order:msg.split("\n").slice(3).join("\n")})}).catch(()=>{lastMail="";});}catch(e){lastMail="";}}
   window.open("https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent(msg),"_blank","noopener");
 });
