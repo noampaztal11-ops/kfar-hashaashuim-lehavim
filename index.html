@@ -1452,11 +1452,10 @@ const nis = n => { n=Math.round(n*100)/100; return n.toLocaleString("en-US",Numb
 const ASKA=["out","in","poker","pool","fit","goal"];
 const num = s => s==="חינם"?0:parseInt(String(s).replace(/[^0-9]/g,""))||0;
 const nz=t=>t.replace(/["'׳״()]/g,"").replace(/[-־\s]+/g," ").replace(/יי/g,"י").replace(/וו/g,"ו").replace(/^ /,"");
-/* משלוח של החנות לפי יישוב, מחיר אחד לכל ההזמנה. לשינוי מחיר מעדכנים כאן בלבד. רכבים ממונעים: בתיאום מראש */
+/* משלוח של החנות לפי יישוב, מחיר אחד לכל ההזמנה. לשינוי מחיר מעדכנים כאן בלבד. רכבים ממונעים ומכוניות קארטינג: בתיאום מראש */
 const ZONES=[[10,"להבים"],[30,"גבעות בר|שובל|בית קמה|דביר|להב|עומר|מיתר|סנסנה|כרמית|אשכולות|באר שבע"],[40,"שומריה"]];
 const ZP=Object.fromEntries(ZONES.flatMap(([v,s])=>s.split("|").map(n=>[nz(n),v])));ZP["בש"]=ZP["באר שבע"];
-const ZPED=["8653770","8653489","8649823"];
-const ZON=p=>!p.ship&&!/^INTEX$/i.test(p.brand||"")&&(p.cat!=="cars"||ZPED.includes(p.id)||/^(ספק כוח|מצבר)/.test(p.name));
+const ZON=p=>!p.ship&&!/^INTEX$/i.test(p.brand||"")&&(p.cat!=="cars"||/^(ספק כוח|מצבר)/.test(p.name));
 const zCity=()=>document.getElementById("cty").value.trim();
 const zVal=()=>ZP[nz(zCity()).trim()]??null;
 const oTxt=o=>!o.z?ov(o.v):!zCity()?"לפי יישוב":zVal()===null?"בתיאום":nis(zVal())+" לכל ההזמנה";
