@@ -9,6 +9,9 @@
 <meta property="og:title" content="כפר השעשועים להבים – אתר מוצרי הספורט">
 <meta property="og:description" content="שולחנות משחק, טרמפולינות, ציוד כושר, נדנדות, אופניים וקורקינטים. מקצועיות · שירות · אחריות">
 <meta property="og:url" content="https://kfar-hashaashuim-lehavim.com/"><meta property="og:image" content="https://kfar-hashaashuim-lehavim.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<script>/* רענון תמיד חוזר לדף הפתיחה */
+try{history.scrollRestoration="manual";const n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"&&/^#(catalog$|c-)/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
+const strip=()=>setTimeout(()=>{if(location.hash==="#catalog")history.replaceState(null,"",location.pathname+location.search);},300);addEventListener("hashchange",strip);addEventListener("load",strip);}catch(e){}</script>
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kfar-hashaashuim-lehavim.com/img/og.jpg">
 
 <meta name="claude:search" content="קטלוג מוצרי ספורט, פנאי וציוד כושר לבית של חנות צעצועים שכונתית, עם מחירים. כל מוצר מוצג בכרטיס עם תמונה, שם הדגם ויתרונות, ולחיצה פותחת דף מוצר מלא עם גלריית תמונות, מפרט, מידות, מה כלול ואחריות, ומספר טלפון לפנייה לחנות. עיצוב נקי בלבן עם צהוב, ורוד וכחול. Sports and leisure product catalog with phone inquiry.">
@@ -1568,7 +1571,7 @@ function openP(p){
   if(p.colors){pc._col=CSEL[p.id]||0;if(pc._col){const s0=p.imgs.indexOf(p.colors[pc._col].imgs[0]);setTimeout(()=>gal.children[s0]?.scrollIntoView({block:"nearest",inline:"center"}),50);}pc.querySelectorAll("[data-col]").forEach(b=>b.onclick=()=>{const i=+b.dataset.col;pc._col=i;pc.querySelectorAll("[data-col]").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("cName").textContent=p.colors[i].n;const s=p.colors[i].imgs[0]?p.imgs.indexOf(p.colors[i].imgs[0]):-1;if(s>=0)gal.children[s]?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});});}
 }
 function hideSheet(){ sheet.classList.remove("open"); document.body.style.overflow=""; }
-function closeP(){ hideSheet(); if(location.hash.startsWith("#p-")) history.replaceState(null,"",location.pathname+location.search+"#catalog"); lastFocus?.focus?.(); }
+function closeP(){ hideSheet(); if(location.hash.startsWith("#p-")) history.replaceState(null,"",location.pathname+location.search); lastFocus?.focus?.(); }
 function route(){ const m=location.hash.match(/^#p-(\d+)$/); const p=m&&P.find(x=>x.id===m[1]); if(p) openP(p); else if(sheet.classList.contains("open")) hideSheet(); }
 /* קישור ישיר לקטגוריה, למשל #c-fit */
 const catOk=k=>TREE.some(t=>t[0]===k)||!!PAR[k]||!!MIX[k];
@@ -1614,7 +1617,7 @@ const cartEl=document.getElementById("cart"), fab=document.getElementById("cartF
 function cartCount(){return cart.reduce((a,c)=>a+c.q,0);}
 function updFab(){const n=cartCount();document.getElementById("cartN").textContent=n;fab.hidden=n===0;}
 let tt;function showToast(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2200);}
-function addToCart(id,o,col){const p=P.find(x=>x.id===id);o=o||(PICKD(p)?"pick":"del");col=col||"";const c=cart.find(x=>x.id===id&&(x.c||"")===col);if(c){c.q++;c.o=o;}else cart.push(col?{id,q:1,o,c:col}:{id,q:1,o});saveCart();updFab();if(location.hash.startsWith("#p-"))history.replaceState(null,"",location.pathname+location.search+"#catalog");openCart();cartEl.querySelector(".citem:last-of-type")?.classList.add("justadded");}
+function addToCart(id,o,col){const p=P.find(x=>x.id===id);o=o||(PICKD(p)?"pick":"del");col=col||"";const c=cart.find(x=>x.id===id&&(x.c||"")===col);if(c){c.q++;c.o=o;}else cart.push(col?{id,q:1,o,c:col}:{id,q:1,o});saveCart();updFab();if(location.hash.startsWith("#p-"))history.replaceState(null,"",location.pathname+location.search);openCart();cartEl.querySelector(".citem:last-of-type")?.classList.add("justadded");}
 /* כיסוי שנוסע יחד עם שולחן פינג פונג: בלי תוספת הובלה */
 const covFree=()=>cart.some(c=>{const p=P.find(x=>x.id===c.id);return p&&["out","in"].includes(p.cat)&&optOf(p,c.o).k!=="pick";});
 const cAdj=(p,o)=>o;
