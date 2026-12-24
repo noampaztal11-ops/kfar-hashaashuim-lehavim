@@ -1535,8 +1535,8 @@ const HIT=(ws,q,f)=>/^[\d.]+$/.test(q)?ws.some(w=>w===q||(q.length>3&&w.startsWi
 const FIND=q=>{const ts=NRM(q).split(" ").filter(Boolean).map(t=>SYN[t]||t);if(!ts.length)return P;for(const f of [0,1]){const r=P.filter(p=>ts.every(t=>HIT(IDX(p),t,f)));if(r.length)return r;}return [];};
 function drawGrid(){
   const hadF=chips.contains(document.activeElement);const sel=MIX[cur]||[cur];const par=PAR[sel[0]]||cur;const pars=new Set(sel.map(x=>PAR[x]||x));const node=TREE.find(t=>t[0]===par)||TREE[0];
-  chips.innerHTML=`<div class="ctabs" role="group" aria-label="קטגוריות">${TREE.map(([k,l])=>`<button type="button" class="ctab" id="chip-${k}" data-k="${k}" aria-pressed="${pars.has(k)}">${esc(l)}</button>`).join("")}</div>${node[2].length>1&&pars.size===1?`<div class="csubs" role="group" aria-label="סוגים: ${esc(node[1])}"><button type="button" class="csub" data-k="${par}" aria-pressed="${cur===par}">הכל</button>${node[2].map(([k,l])=>`<button type="button" class="csub" data-k="${k}" aria-pressed="${sel.includes(k)}">${esc(l)}</button>`).join("")}</div>`:""}`;
-  chips.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{clearQ();cur=b.dataset.k;drawGrid();});
+  chips.innerHTML=`<div class="ctabs" role="group" aria-label="קטגוריות">${TREE.map(([k,l],i)=>`<button type="button" class="ctab" style="--o:${i*2}" id="chip-${k}" data-k="${k}" aria-pressed="${pars.has(k)}">${esc(l)}</button>`).join("")}</div>${node[2].length>1&&pars.size===1?`<div class="csubs" style="--o:${TREE.indexOf(node)*2+1}" role="group" aria-label="סוגים: ${esc(node[1])}"><button type="button" class="csub" data-k="${par}" aria-pressed="${cur===par}">הכל</button>${node[2].map(([k,l])=>`<button type="button" class="csub" data-k="${k}" aria-pressed="${sel.includes(k)}">${esc(l)}</button>`).join("")}</div>`:""}`;
+  chips.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{clearQ();cur=b.dataset.k;drawGrid();const c=document.getElementById("catalog"),h=document.querySelector(".hdr");if(matchMedia("(min-width:1100px)").matches&&c.getBoundingClientRect().top<h.offsetHeight-4)c.scrollIntoView({behavior:"instant",block:"start"});});
   if(hadF)(chips.querySelector('.csub[aria-pressed=true]')||chips.querySelector('.ctab[aria-pressed=true]'))?.focus({preventScroll:true});
   const LAST=["611398","611401"]; const RK=p=>(p.cat==="out"?0:1)+(LAST.includes(p.id)?2:0);
   const list = (Q?FIND(Q):P).filter(p=>{const t=TY(p);return cur==="all"||PAR[t]===cur||sel.includes(t)||(cur==="slide"&&p.cat==="yard"&&/מגלש/.test(p.name));}).sort((x,y)=>SUBI[TY(x)]-SUBI[TY(y)]||RK(x)-RK(y));
@@ -1745,8 +1745,29 @@ html{scroll-padding-top:var(--hdh,150px)}#catalog{scroll-margin-top:0!important}
 .card .pic{min-height:0;overflow:hidden}
 .card ul{align-content:start}
 }
-@media(min-width:821px) and (max-width:1379px){.nav a{font-size:13px!important}.nav .nbr:first-of-type{display:block;flex-basis:100%;height:0}}
+@media(min-width:821px) and (max-width:1339px){.nav a{font-size:13px!important}.nav .nbr:first-of-type{display:block;flex-basis:100%;height:0}}
 @media(min-width:821px) and (max-width:1000px){.nav a{font-size:12px!important;padding:5px 6px!important}}
+/* ===== מחשב: תפריט קטגוריות בצד ימין ===== */
+@media(min-width:1100px){
+#catalog>.wrap{display:grid;grid-template-columns:204px minmax(0,1fr);column-gap:22px;align-items:start}
+#catalog>.wrap>*{grid-column:2}
+#catalog #chips{grid-column:1;grid-row:1/span 12;position:sticky;top:calc(var(--hdh,130px) + 14px);max-height:calc(100vh - var(--hdh,130px) - 28px);overflow-y:auto;scrollbar-width:thin;display:flex!important;flex-flow:column nowrap!important;align-items:stretch;gap:2px!important;margin:0!important;padding:12px 10px;background:#fff;border:1px solid #e3e0ee;border-radius:14px;box-shadow:0 4px 16px rgba(23,21,42,.07)}
+#chips::before{content:"קטגוריות";order:-1;flex:none;font:800 17px Rubik,Arial,sans-serif;color:#17152a;padding:2px 10px 9px;margin-bottom:5px;border-bottom:2px solid var(--y)}
+#chips .ctabs{display:contents}
+#chips .ctab{order:var(--o);flex:none!important;width:100%;min-height:38px!important;padding:0 10px!important;text-align:start;font-size:15px!important;border:0!important;border-radius:9px!important;background:none}
+#chips .ctab:hover{background:#f4f3f8}
+#chips .ctab[aria-pressed=true]{background:#17152a;color:#fff;font-weight:600}
+#chips .csubs{order:var(--o);flex:none;display:flex;flex-flow:column nowrap;gap:1px!important;width:auto;margin:4px 12px 7px 0!important;padding:0 8px 0 0!important;border-top:0!important;border-right:2px solid #e3e0ee}
+#chips .csub{width:100%;min-height:33px!important;padding:0 9px!important;text-align:start;font-size:14px!important;border:0!important;border-radius:8px!important;background:none;color:#3d3a52}
+#chips .csub:hover{background:#f4f3f8}
+#chips .csub[aria-pressed=true]{background:#fff3b0;color:#17152a;font-weight:600}
+.srching #chips{display:flex!important}
+.srching #chips .csubs{display:none}.srching #chips .ctab[aria-pressed=true]{background:none;color:#17152a;font-weight:500}
+}
+@media(min-width:1100px) and (max-width:1908px){:root{--pw:min(1640px,calc(100% - 2*clamp(18px,2vw,34px)))}}
+@media(min-width:1100px) and (max-height:830px){#catalog #chips{padding:8px 8px;gap:1px!important}#chips::before{font-size:15px;padding:0 8px 5px;margin-bottom:3px}#chips .ctab{min-height:30px!important;font-size:14px!important}#chips .csub{min-height:26px!important;font-size:13px!important}#chips .csubs{margin-block:2px 3px!important}}
+/* מסך רחב: התפריט יושב בשוליים, מחוץ לקטלוג */
+@media(min-width:1909px){#catalog>.wrap{column-gap:36px;margin-inline-start:-240px!important}}
 </style><script>(function(){var h=document.querySelector('.hdr');if(!h)return;var f=function(){document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px')};f();if(window.ResizeObserver)new ResizeObserver(f).observe(h);else addEventListener('resize',f)})()</script>
 </body>
 </html>
