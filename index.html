@@ -1730,8 +1730,10 @@ addEventListener("keydown",e=>{if(LB.hidden)return;if(e.key==="Escape"){e.stopIm
 
 /* ---- cart ---- */
 const CK="kfar-lehavim-cart";
-let cart=[]; try{cart=JSON.parse(localStorage.getItem(CK)||"[]").filter(c=>P.some(p=>p.id===c.id));cart.forEach(c=>{if(!c.o)c.o="del";});}catch(e){cart=[];}
-const saveCart=()=>{try{localStorage.setItem(CK,JSON.stringify(cart));}catch(e){}};
+/* הסל נשמר רק לביקור הנוכחי: כל פתיחה חדשה של האתר מתחילה בסל ריק */
+try{localStorage.removeItem(CK);}catch(e){}
+let cart=[]; try{cart=JSON.parse(sessionStorage.getItem(CK)||"[]").filter(c=>P.some(p=>p.id===c.id));cart.forEach(c=>{if(!c.o)c.o="del";});}catch(e){cart=[];}
+const saveCart=()=>{try{sessionStorage.setItem(CK,JSON.stringify(cart));}catch(e){}};
 const cartEl=document.getElementById("cart"), fab=document.getElementById("cartFab"), toast=document.getElementById("toast");
 function cartCount(){return cart.reduce((a,c)=>a+c.q,0);}
 function updFab(){const n=cartCount();document.getElementById("cartN").textContent=n;fab.hidden=n===0;}
