@@ -1924,9 +1924,9 @@ document.getElementById("ordForm").addEventListener("submit",e=>{
   const msg=(X?[X]:[]).concat(["היי כפר השעשועים להבים,","אשמח להזמין:","",...lines,(()=>{const {t,s,ask,z,zv}=SUM();return (z?(X?"🚚 "+XNAME+" ל":"🚚 משלוח ל")+v("city")+": "+(zv===null?"בתיאום":nis(zv))+"\n":"")+"סה\"כ לתשלום: "+nis(t+s)+(ask?" (+ משלוח בתיאום)":"");})(),"","שם: "+v("name"),"טלפון: "+v("phone"),pkAll()?"איסוף עצמי מהחנות בלהבים":"כתובת: "+v("city")+", "+v("street")]).concat(v("notes")?["הערות: "+v("notes")]:[]).join("\n");
   if(msg!==lastMail){lastMail=msg;noP=Promise.resolve(0);try{noP=fetch(MAIL_URL,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:(X?"אקספרס – ":"")+v("name"),phone:ph,items:cart.map(c=>{const p=P.find(x=>x.id===c.id);return p.name+(c.c?" – "+c.c:"")+(c.q>1?" × "+c.q:"");}).join("\n"),total:(()=>{const {t,s,ask}=SUM();return nis(t+s)+(ask?" (+ משלוח בתיאום)":"");})(),order:(X?X+"\n\n":"")+msg.split("\n").slice(X?4:3).join("\n")})}).then(x=>x.json().then(j=>Number(j.no)||0,()=>0),()=>{lastMail="";return 0;});}catch(e){lastMail="";}}
   let wu="https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent(msg);oDone(wu);clearTimeout(waT);
-  /* וואטסאפ נפתח אחרי 2 שניות; אם מספר ההזמנה עוד בדרך מחכים לו עד 4.5 שניות */
-  const T0=Date.now(),me=++waN,go=()=>{if(me!==waN)return;waN++;clearTimeout(waT);const w=window.open(wu,"_blank");if(w)try{w.opener=null;}catch(e){}else if(matchMedia("(pointer:coarse)").matches)location.href=wu;};waT=setTimeout(go,4500);
-  noP.then(no=>{if(no){wu="https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent(msg.replace("אשמח להזמין:","אשמח להזמין:\nמספר הזמנה: "+no));oNum(no,wu);}if(me===waN){clearTimeout(waT);waT=setTimeout(go,Math.max(0,2000-(Date.now()-T0)));}});
+  /* וואטסאפ לא נפתח לבד. רק אם ההזמנה לא נקלטה (אין מספר הזמנה) הוא נפתח כגיבוי */
+  const me=++waN,go=()=>{if(me!==waN)return;waN++;clearTimeout(waT);const w=window.open(wu,"_blank");if(w)try{w.opener=null;}catch(e){}else if(matchMedia("(pointer:coarse)").matches)location.href=wu;};waT=setTimeout(go,25000);
+  noP.then(no=>{if(no){wu="https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent(msg.replace("אשמח להזמין:","אשמח להזמין:\nמספר הזמנה: "+no));oNum(no,wu);}if(me===waN){clearTimeout(waT);if(!no)go();}});
 });
 updFab();
 /* אחרי שליחה: הסל נסגר, הלקוח חוזר למסך הראשי ורואה את מספר ההזמנה */
