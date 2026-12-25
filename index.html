@@ -1934,7 +1934,7 @@ updFab();
 const OK2="kfar-order",oGet=()=>{try{const o=JSON.parse(sessionStorage.getItem(OK2)||"null");return o&&Date.now()-o.t<36e5?o:null;}catch(e){return null;}},oPut=o=>{try{sessionStorage.setItem(OK2,JSON.stringify(o));}catch(e){}},oDel=()=>{try{localStorage.removeItem(OK2);}catch(e){}try{sessionStorage.removeItem(OK2);}catch(e){}};
 try{localStorage.removeItem(OK2);}catch(e){}if(!oGet())oDel();
 let waT=0,waN=0;document.getElementById("oW").addEventListener("click",()=>{waN++;clearTimeout(waT);});
-function oShow(o){if(!o)return;const $=i=>document.getElementById(i);$("oT").textContent="ההזמנה בטיפול";$("oP").textContent="ההזמנה בבדיקה. קישור לתשלום יישלח אליכם.";$("oN").textContent=o.no?"מספר הזמנה: "+o.no:"";$("oN").hidden=!o.no;$("oW").href=o.u;$("oS").href="sms:0546214887?&body="+(o.u.split("text=")[1]||"");if($("oBox").hidden){$("oBox").hidden=false;$("oC").focus({preventScroll:true});}}
+function oShow(o){if(!o)return;const $=i=>document.getElementById(i);$("oT").textContent="ההזמנה בטיפול";$("oP").textContent="ההזמנה בבדיקה. מיד תאושר וישלח אליכם קישור לתשלום.";$("oN").textContent=o.no?"מספר הזמנה: "+o.no:"";$("oN").hidden=!o.no;$("oW").href=o.u;$("oS").href="sms:0546214887?&body="+(o.u.split("text=")[1]||"");if($("oBox").hidden){$("oBox").hidden=false;$("oC").focus({preventScroll:true});}}
 function oHide(){document.getElementById("oBox").hidden=true;oDel();}
 function oNum(no,u){const o=oGet();if(o){o.no=no;o.u=u;oPut(o);}if(!document.getElementById("oBox").hidden)oShow({no,u});}
 function oDone(u){const o={t:Date.now(),u,n:1};oPut(o);cart=[];saveCart();updFab();document.getElementById("ordForm").reset();zFresh();vF();closeCart();scrollTo(0,0);oShow(o);}
