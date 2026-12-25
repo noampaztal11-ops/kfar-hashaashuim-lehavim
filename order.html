@@ -1,0 +1,17 @@
+<!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>עדכון הזמנה · כפר השעשועים להבים</title><link rel="icon" href="favicon.ico">
+<style>body{font:17px/1.5 Arial,sans-serif;margin:0 auto;padding:20px;color:#17152a;background:#fff;max-width:480px}#m{min-height:64px;margin:0 0 14px;padding:14px;border-radius:14px;background:#f3f3f7;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}#m.ok{background:#e8f6ee;color:#14532d;font-size:22px}#m.no{background:#fdecef;color:#9b1035}h1{font-size:22px;margin:0}p{margin:4px 0 16px;white-space:pre-line}button,a.w{display:block;box-sizing:border-box;width:100%;margin:0 0 9px;padding:14px;font:700 18px Arial,sans-serif;border:2px solid #cfcfd8;border-radius:12px;background:#fff;color:#17152a;cursor:pointer;text-align:center;text-decoration:none}button.on{background:#15803d;border-color:#15803d;color:#fff}button:disabled{cursor:default}a.w{margin-top:18px;border-color:#15803d;color:#14532d}[hidden]{display:none!important}</style></head>
+<body><div id="m" role="status">רגע...</div><div id="d" hidden><h1 id="t"></h1><p id="p"></p><div id="b"></div><a class="w" id="w" target="_blank" rel="noopener">וואטסאפ ללקוח</a></div>
+<script>
+const U="https://script.google.com/macros/s/AKfycbxNZrCrppR3SJio5h2DEEfa3ELmTg47-y1W5pAJ7m2B_ugBnG9PQyty6Hjf59CPGSREkA/exec",ST=["בבדיקה","אושרה","מוכנה לאיסוף","יצאה למשלוח","נמסרה","בוטלה"],$=i=>document.getElementById(i),q=new URLSearchParams(location.hash.slice(1));let busy=false;
+const say=(t,c)=>{$("m").textContent=t;$("m").className=c||"";};
+async function go(s,auto){if(busy)return;busy=true;say(s===""?"רגע...":"שומר...");document.querySelectorAll("button").forEach(b=>b.disabled=true);
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),25000),j=await(await fetch(U,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"set",o:q.get("o"),k:q.get("k"),s,auto}),signal:c.signal})).json();clearTimeout(t);
+    if(j.r!=="ok")say("ההזמנה לא נמצאה","no");else{draw(j);const hit=s!==""&&String(j.s)===String(s);say(hit?"✓ "+ST[j.s]+" – הלקוח רואה את זה באתר":s!==""?"ההזמנה כבר מסומנת: "+ST[j.s]:"הסטטוס כרגע: "+ST[j.s],hit?"ok":"");}
+  }catch(e){say("לא נשמר. בדקו שיש אינטרנט ונסו שוב.","no");if(!$("b").children.length){const b=document.createElement("button");b.textContent="ניסיון נוסף";b.onclick=()=>{b.remove();go(s,auto);};$("m").after(b);}}
+  busy=false;document.querySelectorAll("button").forEach(b=>b.disabled=false);}
+function draw(j){$("d").hidden=false;$("t").textContent=(j.no?"הזמנה "+j.no+" – ":"")+j.n;$("p").textContent=j.p+"\n"+j.i+(j.m?"\nסה\"כ "+j.m:"");$("w").href="https://wa.me/"+j.p.replace(/\D/g,"").replace(/^0/,"972");
+  $("b").replaceChildren(...ST.map((x,i)=>{const b=document.createElement("button");b.textContent=(i===j.s?"✓ ":"")+x;if(i===j.s)b.className="on";b.onclick=()=>{if(i!==j.s&&(i!==5||confirm("לסמן שההזמנה בוטלה?")))go(String(i),0);};return b;}));}
+const s=/^[1-4]$/.test(q.get("s")||"")?q.get("s"):"";if(q.get("o")&&q.get("k"))go(s,s?1:0);else say("יש להיכנס דרך הכפתור במייל.");
+/* כפתור נוסף מהמייל שנפתח באותו חלון */
+addEventListener("hashchange",()=>location.reload());
+</script></body></html>
