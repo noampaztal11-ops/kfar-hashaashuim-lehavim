@@ -1839,7 +1839,7 @@ function phE(show){const x=document.getElementById("ordForm").elements.phone,e=d
 {const x=document.getElementById("ordForm").elements.phone;x.addEventListener("blur",()=>phE(true));x.addEventListener("input",()=>phE(false));}
 /* Enter במקלדת עובר לשדה הבא במקום לשלוח */
 {const f=document.getElementById("ordForm"),N=["city","street","name","phone"];N.forEach((k,n)=>{const x=f.elements[k];x.enterKeyHint=n<3?"next":"done";x.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.defaultPrevented||e.isComposing)return;e.preventDefault();
-  if(n<3)goF(N[n+1]);else if(phE(true)){showF(document.getElementById("phErr"));}else{x.blur();f.querySelector("[type=submit]").scrollIntoView({behavior:"smooth",block:"center"});}});});}
+  if(n<3)goF(N[n+1]);else if(phE(true)){showF(document.getElementById("phErr"));}else{x.blur();const b=f.querySelector("[type=submit]");b.focus({preventScroll:true});showF(b);}});});}
 /* עותק של כל הזמנה נשלח למייל של החנות */
 const MAIL_URL="https://script.google.com/macros/s/AKfycbxNZrCrppR3SJio5h2DEEfa3ELmTg47-y1W5pAJ7m2B_ugBnG9PQyty6Hjf59CPGSREkA/exec";let lastMail="";
 document.getElementById("ordForm").addEventListener("submit",e=>{
