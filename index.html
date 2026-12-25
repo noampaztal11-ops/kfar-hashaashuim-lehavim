@@ -684,7 +684,7 @@ body>header.top,body>section{max-width:1680px!important}
         <label class="lnt">הערות<textarea name="notes" rows="1" style="height:46px;min-height:46px"></textarea></label>
         <p class="err" id="ordErr" hidden></p>
         <button class="btn wa big" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>שליחת ההזמנה</button>
-        <p class="ordnote">ההזמנה תאושר וישלח אליכם קישור לתשלום</p>
+        <p class="ordnote">ההזמנה תאושר וישלח אליכם קישור לתשלום<br>תודה שבחרתם בנו</p>
         <p class="fine" style="text-align:center">הפרטים נשלחים לחנות לצורך טיפול בהזמנה</p>
       </form>
     </div>
@@ -1830,7 +1830,7 @@ let vAll=false;
 function vF(e){const f=document.getElementById("ordForm"),x=f.elements,live=e&&e.type==="input"?e.target.name:"",T={city:v=>v.length>1,street:v=>v.length>1,name:v=>v.length>1,phone:PHV};let all=true;
   if(pkAll()){delete T.city;delete T.street;}
   for(const k in T){const ok=T[k](x[k].value.trim());if(!ok)all=false;if(!ok||k!==live||k==="phone")x[k].classList.toggle("ok",ok);}
-  if(all&&!vAll&&live!=="name"&&live!=="street"&&live!=="city"){vAll=true;const b=f.querySelector("[type=submit]");b.classList.remove("zgo3");void b.offsetWidth;b.classList.add("zgo3");showF(b);}
+  if(all&&!vAll&&live!=="name"&&live!=="street"&&live!=="city"){vAll=true;const b=f.querySelector("[type=submit]");b.classList.remove("zgo3");void b.offsetWidth;b.classList.add("zgo3");showF(f.querySelector(".ordnote"));}
   if(!all)vAll=false;}
 {const f=document.getElementById("ordForm");f.addEventListener("input",vF);f.addEventListener("focusout",vF);f.addEventListener("change",vF);}
 /* טלפון: נייד 10 ספרות או קווי 9 ספרות */
@@ -1839,7 +1839,7 @@ function phE(show){const x=document.getElementById("ordForm").elements.phone,e=d
 {const x=document.getElementById("ordForm").elements.phone;x.addEventListener("blur",()=>phE(true));x.addEventListener("input",()=>phE(false));}
 /* Enter במקלדת עובר לשדה הבא במקום לשלוח */
 {const f=document.getElementById("ordForm"),N=["city","street","name","phone"];N.forEach((k,n)=>{const x=f.elements[k];x.enterKeyHint=n<3?"next":"done";x.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.defaultPrevented||e.isComposing)return;e.preventDefault();
-  if(n<3)goF(N[n+1]);else if(phE(true)){showF(document.getElementById("phErr"));}else{x.blur();const b=f.querySelector("[type=submit]");b.focus({preventScroll:true});showF(b);}});});}
+  if(n<3)goF(N[n+1]);else if(phE(true)){showF(document.getElementById("phErr"));}else{x.blur();const b=f.querySelector("[type=submit]");b.focus({preventScroll:true});showF(f.querySelector(".ordnote"));}});});}
 /* עותק של כל הזמנה נשלח למייל של החנות */
 const MAIL_URL="https://script.google.com/macros/s/AKfycbxNZrCrppR3SJio5h2DEEfa3ELmTg47-y1W5pAJ7m2B_ugBnG9PQyty6Hjf59CPGSREkA/exec";let lastMail="";
 document.getElementById("ordForm").addEventListener("submit",e=>{
