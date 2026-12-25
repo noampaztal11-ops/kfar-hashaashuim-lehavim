@@ -673,8 +673,9 @@ body>header.top,body>section{max-width:1680px!important}
         <div class="zmsg" id="zMsg" role="status" hidden></div>
         <label>רחוב ומספר בית *<input name="street" autocomplete="street-address" required></label>
         <label>שם מלא *<input name="name" autocomplete="name" required></label>
-        <label>טלפון *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05X-XXXXXXX"></label>
-<style>#sheet .padr{display:block;font-size:12.5px;color:#666;font-weight:400;line-height:1.4}.bill{margin-top:10px;padding-top:10px;color:#17152a}.bill h4{margin:0 0 6px;font-size:15px;font-weight:600}.bl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:5px 0;font-size:14px;line-height:1.4}.bl span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.bl small{font-size:13px;color:#666}.bl b{flex:none;font-weight:500;white-space:nowrap}.bl.tot{margin-top:6px;padding:10px 0 4px;border-top:1px solid var(--line);font-size:17px}.bl.tot span,.bl.tot b{font-weight:600}.bill+.pay{margin:4px 0 12px;font-size:14px;font-weight:500}.zmsg{margin:-4px 0 14px;color:#17152a;font-size:15px;line-height:1.5}.zmsg[hidden]{display:none}.zmsg div{display:flex;justify-content:space-between;align-items:center;gap:12px}.zmsg div b{font-size:15px;font-weight:500;white-space:nowrap}.zmsg small{display:block;font-size:14px;color:#444}.cty{position:relative}.cty ul{position:absolute;z-index:5;inset-inline:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:#fff;border:1.5px solid #cfcfd8;border-radius:12px;box-shadow:0 12px 28px rgba(10,6,40,.2);max-height:238px;overflow-y:auto;overscroll-behavior:contain}.cty ul[hidden]{display:none}.cty li{padding:11px 12px;border-radius:8px;font-size:16px;line-height:1.3;color:#17152a;cursor:pointer}.cty li b{font-weight:800}.cty li[aria-selected=true],.cty li:hover{background:#eef2ff}</style>
+        <label>טלפון *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05X-XXXXXXX" aria-describedby="phErr"></label>
+        <p class="phe" id="phErr" role="alert" hidden>מספר הטלפון לא תקין</p>
+<style>#sheet .padr{display:block;font-size:12.5px;color:#666;font-weight:400;line-height:1.4}.phe{margin:-6px 0 12px;color:#c4162a;font-size:14px;font-weight:600}.phe[hidden]{display:none}#ordForm input.bad{border-color:#c4162a!important;outline-color:#c4162a}.bill{margin-top:10px;padding-top:10px;color:#17152a}.bill h4{margin:0 0 6px;font-size:15px;font-weight:600}.bl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:5px 0;font-size:14px;line-height:1.4}.bl span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.bl small{font-size:13px;color:#666}.bl b{flex:none;font-weight:500;white-space:nowrap}.bl.tot{margin-top:6px;padding:10px 0 4px;border-top:1px solid var(--line);font-size:17px}.bl.tot span,.bl.tot b{font-weight:600}.bill+.pay{margin:4px 0 12px;font-size:14px;font-weight:500}.zmsg{margin:-4px 0 14px;color:#17152a;font-size:15px;line-height:1.5}.zmsg[hidden]{display:none}.zmsg div{display:flex;justify-content:space-between;align-items:center;gap:12px}.zmsg div b{font-size:15px;font-weight:500;white-space:nowrap}.zmsg small{display:block;font-size:14px;color:#444}.cty{position:relative}.cty ul{position:absolute;z-index:5;inset-inline:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:#fff;border:1.5px solid #cfcfd8;border-radius:12px;box-shadow:0 12px 28px rgba(10,6,40,.2);max-height:238px;overflow-y:auto;overscroll-behavior:contain}.cty ul[hidden]{display:none}.cty li{padding:11px 12px;border-radius:8px;font-size:16px;line-height:1.3;color:#17152a;cursor:pointer}.cty li b{font-weight:800}.cty li[aria-selected=true],.cty li:hover{background:#eef2ff}</style>
         <label>הערות<textarea name="notes" rows="1" style="height:46px;min-height:46px"></textarea></label>
         <p class="err" id="ordErr" hidden></p>
         <button class="btn wa big" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>שליחת ההזמנה</button>
@@ -1519,7 +1520,13 @@ function zOpen(from){zFrom=from;zWant=from==="cart"?xSel():document.querySelecto
 /* לחיצה חוזרת על משלוח, או סגירה בלי לבחור: חזרה למצב ההתחלתי */
 function zReset(){const f=document.querySelector("#sheet .dopt"),k=f&&f.querySelector("input[value=pick]");if(!k)return;k.checked=true;f._v="pick";zFresh();zSync();}
 /* מוביל לשלב הבא: בדף המוצר לכפתור הוספה לסל, בסל לשדה הבא */
-function zNext(){if(zFrom==="cart"){const s=document.querySelector("#ordForm [name=street]"),i=document.getElementById("cty"),n=!i.value.trim()?i:s;n.focus({preventScroll:true});n.closest("label").scrollIntoView({behavior:"smooth",block:"center"});return;}
+const cBox=()=>cartEl.querySelector(".cartp");
+function showF(el){const b=cBox(),v=window.visualViewport,vh=Math.min(v?v.height+v.offsetTop:innerHeight,b.getBoundingClientRect().bottom),d=el.getBoundingClientRect().bottom+18-vh;if(d>0)b.scrollTop+=d;}
+function goF(n){const el=document.getElementById("ordForm").elements[n];el.focus({preventScroll:true});showF(el);}
+/* אחרי "קנה עכשיו": הסמן עומד בשדה הריק הראשון, והסל נראה מעליו */
+function firstF(){const f=document.getElementById("ordForm").elements,n=["city","street","name","phone"].find(k=>!f[k].value.trim());if(n)goF(n);}
+if(window.visualViewport)visualViewport.addEventListener("resize",()=>{const a=document.activeElement;if(a&&a.form&&a.form.id==="ordForm"&&a.name!=="city")showF(a);});
+function zNext(){if(zFrom==="cart"){firstF();return;}
   const b=document.querySelector("#sheet .btn.add.big");if(!b)return;b.scrollIntoView({behavior:"smooth",block:"center"});b.classList.remove("zgo");void b.offsetWidth;b.classList.add("zgo");}
 function zClose(){document.getElementById("zPick").hidden=true;if(zFrom==="new")zReset();else zSync();}
 document.getElementById("zPick").addEventListener("click",e=>{const i=document.getElementById("cty"),b=e.target.closest("button");
@@ -1750,7 +1757,7 @@ const cartEl=document.getElementById("cart"), fab=document.getElementById("cartF
 function cartCount(){return cart.reduce((a,c)=>a+c.q,0);}
 function updFab(){const n=cartCount();document.getElementById("cartN").textContent=n;fab.hidden=n===0;}
 let tt;function showToast(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2200);}
-function addToCart(id,o,col,now){const p=P.find(x=>x.id===id);o=o||(PICKD(p)?"pick":"del");col=col||"";const c=cart.find(x=>x.id===id&&(x.c||"")===col);if(c){if(!now)c.q++;c.o=o;}else cart.push(col?{id,q:1,o,c:col}:{id,q:1,o});saveCart();updFab();if(location.hash.startsWith("#p-"))history.replaceState(null,"",location.pathname+location.search);openCart();cartEl.querySelector(".citem:last-of-type")?.classList.add("justadded");}
+function addToCart(id,o,col,now){const p=P.find(x=>x.id===id);o=o||(PICKD(p)?"pick":"del");col=col||"";const c=cart.find(x=>x.id===id&&(x.c||"")===col);if(c){if(!now)c.q++;c.o=o;}else cart.push(col?{id,q:1,o,c:col}:{id,q:1,o});saveCart();updFab();if(location.hash.startsWith("#p-"))history.replaceState(null,"",location.pathname+location.search);openCart();cartEl.querySelector(".citem:last-of-type")?.classList.add("justadded");if(now)firstF();}
 /* כיסוי שנוסע יחד עם שולחן פינג פונג: בלי תוספת הובלה */
 const covFree=()=>cart.some(c=>{const p=P.find(x=>x.id===c.id);return p&&["out","in"].includes(p.cat)&&optOf(p,c.o).k!=="pick";});
 const cAdj=(p,o)=>o;
@@ -1810,17 +1817,21 @@ l.addEventListener("click",e=>{const x=e.target.closest("li");if(x){pick([...l.c
 i.addEventListener("keydown",e=>{if(l.hidden)return;const n=R.length;
   if(e.key==="ArrowDown"){e.preventDefault();mark((on+1)%n);}else if(e.key==="ArrowUp"){e.preventDefault();mark((on-1+n)%n);}
   else if(e.key==="Enter"){e.preventDefault();e.stopImmediatePropagation();pick(on<0?0:on);zFrom="cart";zNext();}else if(e.key==="Escape"){e.stopPropagation();hide();}});}
+/* טלפון: נייד 10 ספרות או קווי 9 ספרות */
+const PHV=s=>/^(0(5\d|7\d)\d{7}|0[23489]\d{7})$/.test(s.replace(/[^\d+]/g,"").replace(/^(\+|00)?972/,"0").replace(/^00/,"0"));
+function phE(show){const x=document.getElementById("ordForm").elements.phone,e=document.getElementById("phErr"),bad=!!x.value.trim()&&!PHV(x.value);if(!bad||show){e.hidden=!bad;x.classList.toggle("bad",bad);x.setAttribute("aria-invalid",bad);}return bad;}
+{const x=document.getElementById("ordForm").elements.phone;x.addEventListener("blur",()=>phE(true));x.addEventListener("input",()=>phE(false));}
 /* Enter במקלדת עובר לשדה הבא במקום לשלוח */
 {const f=document.getElementById("ordForm"),N=["city","street","name","phone"];N.forEach((k,n)=>{const x=f.elements[k];x.enterKeyHint=n<3?"next":"done";x.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.defaultPrevented||e.isComposing)return;e.preventDefault();
-  if(n<3)f.elements[N[n+1]].focus();else{x.blur();f.querySelector("[type=submit]").scrollIntoView({behavior:"smooth",block:"center"});}});});}
+  if(n<3)goF(N[n+1]);else if(phE(true)){showF(document.getElementById("phErr"));}else{x.blur();f.querySelector("[type=submit]").scrollIntoView({behavior:"smooth",block:"center"});}});});}
 /* עותק של כל הזמנה נשלח למייל של החנות */
 const MAIL_URL="https://script.google.com/macros/s/AKfycbxNZrCrppR3SJio5h2DEEfa3ELmTg47-y1W5pAJ7m2B_ugBnG9PQyty6Hjf59CPGSREkA/exec";let lastMail="";
 document.getElementById("ordForm").addEventListener("submit",e=>{
   e.preventDefault();const f=e.target, v=k=>f.elements[k].value.trim(), err=document.getElementById("ordErr");
   const miss=[["city","יישוב"],["street","רחוב ומספר בית"],["name","שם מלא"],["phone","טלפון"]].filter(([k])=>!v(k)).map(x=>x[1]);
   const ph=v("phone").replace(/[^0-9+]/g,"");
-  if(miss.length){err.textContent="חסר: "+miss.join(", ");err.hidden=false;return;}
-  if(!/^(\+972|0)\d{8,9}$/.test(ph)){err.textContent="מספר הטלפון לא נראה תקין";err.hidden=false;return;}
+  if(miss.length){err.textContent="חסר: "+miss.join(", ");err.hidden=false;firstF();return;}
+  if(phE(true)){goF("phone");showF(document.getElementById("phErr"));return;}
   if(zExp&&!xOpen()){zExp=false;drawCart();err.textContent="משלוח אקספרס אפשרי בהזמנה עד 14:00. ההזמנה עודכנה למשלוח רגיל, אפשר לשלוח.";err.hidden=false;return;}
   err.hidden=true;const X=xOn()&&SUM().z?"*** אקספרס – מהיום להיום ***":"";
   const lines=cart.map((c,i)=>{const p=P.find(x=>x.id===c.id);const o=cAdj(p,optOf(p,c.o));const vv=c.c&&p.colors?p.colors.find(x=>x.n===c.c):null;return `${i+1}. ${p.name}${c.c?" – "+(p.vlab||"צבע")+": "+c.c:""} (מק"ט ${vv&&vv.sku||p.sku}) × ${c.q}`+(p.price?` – ${nis(p.price*c.q)}`:"")+`\n   ${o.k==="pick"?"🏬":o.k==="del"?"🚚":"🔧"} ${o.l}${o.z?(X?" - אקספרס":""):": "+ov(o.v)}`;});
