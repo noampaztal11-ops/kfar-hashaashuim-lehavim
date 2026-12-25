@@ -736,7 +736,7 @@ const DIMS = [
  {t:"שולחן מקופל", rows:[["אורך","152.5 ס\"מ (184 ס\"מ עם רשת)"],["רוחב","72 ס\"מ"],["גובה","158 ס\"מ"]]}
 ];
 const STORM = "בימי סופה יש לוודא שהשולחן מאובטח לקרקע ומוצמד לקיר, או לאחסן אותו בתוך הבית. רוחות חזקות עלולות להפיל או להעיף את השולחן ולגרום לנזק ולפציעות.";
-const imgs = (id,n) => Array.from({length:n},(_,i)=>`img/t-${id}-${i+1}-src.jpg`);
+const imgs = (id,n) => Array.from({length:n},(_,i)=>`img/t-${id}-${i+1}-${id==="611407"?"hd2":"src"}.jpg`);
 const imgs2 = (id,n) => Array.from({length:n},(_,i)=>`img/f-${id}-${i+1}-src.jpg`);
 
 const TR_ROUND = ["img/tr-round-1.jpg","img/tr-round-2.jpg","img/tr-round-3.jpg","img/tr-round-4.jpg","img/tr-round-5.jpg"];
@@ -778,7 +778,7 @@ const P = [
   inc:["רשת","זוג מחבטים","3 כדורי משחק"],
   war:["12 חודשים, לא כולל שברים","3 חודשים על הרשת"],
   warn:[STORM]},
- {id:"611409", cat:"out", name:"שולחן טניס חוץ TOP 9000", brand:"Roberto Ferre", imgs:["img/t-611409-1-src.jpg","img/t-611409-3-src.jpg","img/t-611409-4-src.jpg","img/t-611409-5-src.jpg"],
+ {id:"611409", cat:"out", name:"שולחן טניס חוץ TOP 9000", brand:"Roberto Ferre", imgs:["img/t-611409-1-hd2.jpg","img/t-611409-3-hd2.jpg","img/t-611409-4-hd2.jpg","img/t-611409-5-hd2.jpg"],
   lead:"שולחן טניס לחוץ עם פלטות SMC עמידות, למשחק כמו של מקצוענים.",
   hi:["פלטות SMC עמידות לחוץ","8 גלגלי גומי מאסיביים עם מעצורים","כולל זוג מחבטים וכדורים"],
   feats:["פלטות SMC עמידות לחוץ (תרכובת פוליאסטר וסיבי זכוכית)","שתי פלטות נפרדות שמתחברות לשולחן באורך מלא, כמו של מקצוענים","פלטות השולחן בעובי 15 מ\"מ","מסגרת מתכת היקפית 15X30 מ\"מ","רגליות פילוס מובנות","8 גלגלי גומי מאסיביים במיוחד, עם מעצורים","קיפול מלא, או קיפול חצי למשחק עצמי","מנגנון הגנה בקיפול ובפתיחת השולחן","משקל הקרטון: 80 ק\"ג"],
@@ -1691,7 +1691,7 @@ function drawGrid(){
   chips.innerHTML=`<div class="ctabs" role="group" aria-label="קטגוריות">${TREE.map(([k,l],i)=>`<button type="button" class="ctab" style="--o:${i*2}" id="chip-${k}" data-k="${k}" aria-pressed="${pars.has(k)}">${esc(l)}</button>`).join("")}</div>${node[2].length>1&&pars.size===1?`<div class="csubs" style="--o:${TREE.indexOf(node)*2+1}" role="group" aria-label="סוגים: ${esc(node[1])}"><button type="button" class="csub" data-k="${par}" aria-pressed="${cur===par}">הכל</button>${node[2].map(([k,l])=>`<button type="button" class="csub" data-k="${k}" aria-pressed="${sel.includes(k)}">${esc(l)}</button>`).join("")}</div>`:""}`;
   chips.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{clearQ();cur=b.dataset.k;drawGrid();const c=document.getElementById("catalog"),h=document.querySelector(".hdr");if(matchMedia("(min-width:1100px)").matches&&c.getBoundingClientRect().top<(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdh"))||h.offsetHeight)-4)c.scrollIntoView({behavior:"instant",block:"start"});});
   if(hadF)(chips.querySelector('.csub[aria-pressed=true]')||chips.querySelector('.ctab[aria-pressed=true]'))?.focus({preventScroll:true});
-  const LAST=["611398","611401"]; const RK=p=>p.id==="6620165"?-1e6:p.id==="611401"?1e6:TY(p)==="tt"?(p.cat==="out"?0:1e5)-p.price:(p.cat==="out"?0:1)+(LAST.includes(p.id)?2:0);
+  const LAST=["611398","611401"]; const RK=p=>p.id==="6620165"?-1e6:p.id==="611401"?1e6:TY(p)==="tt"?(p.cat==="out"?0:1e5)-({"611407":2490,"611363":1608}[p.id]||p.price):(p.cat==="out"?0:1)+(LAST.includes(p.id)?2:0);
   const SL=p=>p.cat==="cars"&&ORIG[p.id]?0:1,GT=p=>cur==="cars"&&!Q&&(!SL(p)||!STK(p))?"sale":TY(p);
   const list = (Q?FIND(Q):P).filter(p=>{if(p.hide)return false;const t=TY(p);return cur==="all"||PAR[t]===cur||sel.includes(t)||(cur==="slide"&&p.cat==="yard"&&/מגלש/.test(p.name));}).sort((x,y)=>(GT(x)==="sale"?0:1)-(GT(y)==="sale"?0:1)||(GT(x)==="sale"?SL(x)-SL(y):0)||SUBI[TY(x)]-SUBI[TY(y)]||SL(x)-SL(y)||STK(x)-STK(y)||RK(x)-RK(y));
   if(Q){const c={};list.forEach(p=>{const k=PAR[TY(p)];c[k]=(c[k]||0)+1;});list.sort((x,y)=>c[PAR[TY(y)]]-c[PAR[TY(x)]]||SUBI[TY(x)]-SUBI[TY(y)]);}
