@@ -1543,8 +1543,7 @@ function zMsg(done){const m=document.getElementById("zMsg"),{t,s,ask,z,zv}=SUM()
   const arr=cart.some(k=>{const o=optOf(P.find(x=>x.id===k.id),k.o);return o.k==="del"&&!o.z&&o.v===null;});
   if(!c||!cart.length||!(z||arr)||((!z||zv===null)&&!done)){m.hidden=true;return;}
   const ok=z&&zv!==null;
-  const full=ok&&cart.some(k=>{const p=P.find(x=>x.id===k.id);return PEDB(p)&&optOf(p,k.o).k==="del";});
-  const T=[ok?"":z?"מיקום זה למשלוח בתיאום מראש":"המשלוח בתיאום מראש",ok&&xOn()?XNOTE:"",full?"האופניים מגיעים מורכבים 💯":"",ok&&arr?"משלוח הרכב בתיאום מראש, לא כלול בסכום.":""].filter(Boolean);
+  const T=[ok?"":z?"מיקום זה למשלוח בתיאום מראש":"המשלוח בתיאום מראש",ok&&xOn()?XNOTE:"",ok&&arr?"משלוח הרכב בתיאום מראש, לא כלול בסכום.":""].filter(Boolean);
   m.innerHTML=T.map(x=>`<small>${x}</small>`).join("");m.hidden=!T.length;}
 /* לוחצים "משלוח" וקופצת רשימת היישובים עם המחירים */
 let zOther=false,zFrom=null;
