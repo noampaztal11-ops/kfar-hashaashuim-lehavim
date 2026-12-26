@@ -1906,7 +1906,7 @@ function vF(e){const f=document.getElementById("ordForm"),x=f.elements,live=e&&e
   for(const k in T){const ok=T[k](x[k].value.trim());if(!ok)all=false;if(!ok||k!==live||k==="phone")x[k].classList.toggle("ok",ok);}
   if(all&&!vAll&&live!=="name"&&live!=="street"&&live!=="city"){vAll=true;const b=f.querySelector("[type=submit]");b.classList.remove("zgo3");void b.offsetWidth;b.classList.add("zgo3");showF(f.querySelector(".ordnote"));}
   if(!all)vAll=false;}
-{const f=document.getElementById("ordForm");f.addEventListener("input",vF);f.addEventListener("focusout",vF);f.addEventListener("change",vF);}
+{const f=document.getElementById("ordForm");f.addEventListener("input",vF);f.addEventListener("focusout",vF);f.addEventListener("change",vF);/* לחיצה על שליחה: הדף לא זז מתחת לאצבע */f.querySelector("[type=submit]").addEventListener("pointerdown",()=>{vAll=true;});}
 /* טלפון: נייד 10 ספרות או קווי 9 ספרות */
 const PHV=s=>/^(0(5\d|7\d)\d{7}|0[23489]\d{7})$/.test(s.replace(/[^\d+]/g,"").replace(/^(\+|00)?972/,"0").replace(/^00/,"0"));
 function phE(show){const x=document.getElementById("ordForm").elements.phone,e=document.getElementById("phErr"),bad=!!x.value.trim()&&!PHV(x.value);if(!bad||show){e.hidden=!bad;x.classList.toggle("bad",bad);x.setAttribute("aria-invalid",bad);}return bad;}
