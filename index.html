@@ -1535,7 +1535,7 @@ const xCan=p=>xHas(p)&&xOpen();
 const xOn=p=>zExp&&xCan(p);
 const zFee=p=>zVal()===null?null:xOn(p)?XP:zVal();
 const oTxt=o=>!o.z?ov(o.v):!zCity()?(zOther?"בתיאום":nis(ZSTD)):zVal()===null?"בתיאום":nis(zFee());
-function SUM(){let t=0,s=0,ask=false,z=false;cart.forEach(c=>{const p=P.find(x=>x.id===c.id),o=cAdj(p,optOf(p,c.o));t+=(p.price||0)*c.q;if(o.z)z=true;else if(o.v===null)ask=true;else s+=o.v*c.q;});
+function SUM(){let t=0,s=0,ask=false,z=false;cart.forEach(c=>{const p=P.find(x=>x.id===c.id),o=cAdj(p,optOf(p,c.o));t+=(p.price||0)*c.q;if(o.z)z=true;else if(o.v===null)ask=true;else s+=o.v*HQ(p,c.q);});
   const need=z&&!zCity(),zv=z?zFee():null;if(zv!==null)s+=zv;else if(z&&!need)ask=true;return {t,s,ask,z,need,zv};}
 /* שורה ברורה מתחת ליישוב: מחיר המשלוח והסכום הכולל. done=סיים להקליד */
 /* אופניים עם פדלים: מגיעים מורכבים 100% לכל יישוב */
@@ -1604,8 +1604,9 @@ const SL=(p,o)=>o.k==="pick"?"איסוף עצמי מהחנות בלהבים":o.k
 const PICKD=p=>p.cat==="yard"||ARR(p);
 const optOf=(p,k)=>OPTS(p).find(x=>x.k===k)||(PICKD(p)?OPTS(p)[0]:OPTS(p)[1]||OPTS(p)[0]);
 const ov = v => v===null?"בתיאום":v===0?"חינם":nis(v);
-/* ספק חיצוני: הובלה על כל יחידה */
-const ovQ=(v,q)=>ov(v===null?null:v*q);
+/* ספק חיצוני: הובלה על כל יחידה. משקולות זהות מגיעות יחד, הובלה אחת */
+const HQ=(p,q)=>p.cat==="wt"&&/^(זוג )?(צלחת )?משקול/.test(p.name)?1:q;
+const ovQ=(p,v,q)=>ov(v===null?null:v*HQ(p,q));
 
 
 // מספר הוואטסאפ של החנות בפורמט בינלאומי, למשל 972501234567. כל עוד ריק, כפתור הוואטסאפ לא מוצג
@@ -1860,7 +1861,7 @@ function BILL(){const {t,s,z,need,zv}=SUM(),row=(a,b,c)=>`<div class="bl${c||""}
   let H="",ns=0,na=false,nd=false,nf=false,asm=false;
   cart.forEach((c,ci)=>{const p=P.find(x=>x.id===c.id),o=optOf(p,c.o);
     H+=row(`${isBal(c)?balPic(c):""}${esc(p.name.split(",")[0])}${SZ(p,c.c)}${c.q>1?` <small>× ${c.q}</small>`:""}${isBal(c)?`<button type="button" class="balrm" data-rm="${ci}" aria-label="הסרת ${esc(p.name)} ${esc(c.c||"")}">הסרה</button>`:""}`,p.price?nis(p.price*c.q):"מחיר בטלפון");
-    if(o.z||o.k==="pick")return;nd=true;if(o.v===null)na=true;else{ns+=o.v*c.q;nf=true;if(o.k.startsWith("asm")||p.asmOnly)asm=true;}});
+    if(o.z||o.k==="pick")return;nd=true;if(o.v===null)na=true;else{ns+=o.v*HQ(p,c.q);nf=true;if(o.k.startsWith("asm")||p.asmOnly)asm=true;}});
   if(z)H+=row((xOn()?"משלוח אקספרס":"משלוח")+city,need?"לפי יישוב":zv===null?"בתיאום":nis(zv));
   if(nf)H+=row((asm?"הובלה והרכבה":"הובלה")+city,ov(ns));
   if(na)H+=row(z||nf?"משלוח לשאר המוצרים":"משלוח"+city,"בתיאום");
@@ -1874,7 +1875,7 @@ function drawCart(){
   document.getElementById("ordForm").hidden=false;
   /* משלוח אחד לכל ההזמנה: המחיר רשום במוצר הראשון, ובשאר 0 */
   const fz=cart.findIndex(c=>!isBal(c)&&optOf(P.find(x=>x.id===c.id),c.o).z),z0=ci=>fz>=0&&ci!==fz&&(!zCity()||zVal()!==null);
-  L.innerHTML=cart.map((c,ci)=>{if(isBal(c))return "";const p=P.find(x=>x.id===c.id);const cc=c.c&&p.colors?p.colors.find(x=>x.n===c.c):null;return `<div class="citem"><img src="${esc(cc&&cc.imgs[0]?cc.imgs[0]:p.imgs[0])}" alt=""><div><div class="nm" title="${esc(p.name)}">${esc(p.name.split(",")[0])}${SZ(p,c.c)}</div>${p.price?`<div class="cip">${nis(p.price*c.q)}</div>`:""}</div><div class="qty"><button type="button" data-q="-1" data-id="${ci}" aria-label="פחות">−</button><b>${c.q}</b><button type="button" data-q="1" data-id="${ci}" aria-label="עוד">+</button><button type="button" class="rm" data-rm="${ci}">הסרה</button></div><select class="csel" data-opt="${ci}" aria-label="אופן קבלה">${OPTS(p).map(o=>cAdj(p,o)).map(o=>`<option value="${o.k}" ${o.k===optOf(p,c.o).k?"selected":""}>${esc(o.l)}${o.z&&zVal()!==null?" - "+esc(zCity())+" ":" – "}${o.z&&z0(ci)&&!xSel()?nis(0):o.z&&xSel()?nis(zCity()?zVal():ZSTD):o.z?oTxt(o):ovQ(o.v,c.q)}</option>`+(o.z&&(xAll()||(MATRIX(p)&&!NOX.includes(p.id)&&!cart.some(k=>optOf(P.find(x=>x.id===k.id),k.o).z)))&&nz(zCity()).trim()!=="להבים"?`<option value="exp" ${optOf(p,c.o).z&&xSel()?"selected":""} ${xOpen()?"":"disabled"}>${XNAME}${zVal()!==null?" - "+esc(zCity())+" ":" – "}${nis(z0(ci)&&xSel()?0:XP)}${xOpen()?"":" (ימים א'–ה' עד 14:00)"}</option>`:"")).join("")}</select></div>`}).join("")+KEEP+covOffer()+balOffer()+(()=>{const {ask,need}=SUM();return BILL()+`<div class="pay">💳 עד 5 תשלומים ללא ריבית</div>${need?'<button type="button" class="zbtn" data-zopen>בחרו יישוב למשלוח</button>':""}${ask?'<p class="fine">חלק מהמחיר נקבע בתיאום מראש, ונעדכן אתכם.</p>':""}`})();
+  L.innerHTML=cart.map((c,ci)=>{if(isBal(c))return "";const p=P.find(x=>x.id===c.id);const cc=c.c&&p.colors?p.colors.find(x=>x.n===c.c):null;return `<div class="citem"><img src="${esc(cc&&cc.imgs[0]?cc.imgs[0]:p.imgs[0])}" alt=""><div><div class="nm" title="${esc(p.name)}">${esc(p.name.split(",")[0])}${SZ(p,c.c)}</div>${p.price?`<div class="cip">${nis(p.price*c.q)}</div>`:""}</div><div class="qty"><button type="button" data-q="-1" data-id="${ci}" aria-label="פחות">−</button><b>${c.q}</b><button type="button" data-q="1" data-id="${ci}" aria-label="עוד">+</button><button type="button" class="rm" data-rm="${ci}">הסרה</button></div><select class="csel" data-opt="${ci}" aria-label="אופן קבלה">${OPTS(p).map(o=>cAdj(p,o)).map(o=>`<option value="${o.k}" ${o.k===optOf(p,c.o).k?"selected":""}>${esc(o.l)}${o.z&&zVal()!==null?" - "+esc(zCity())+" ":" – "}${o.z&&z0(ci)&&!xSel()?nis(0):o.z&&xSel()?nis(zCity()?zVal():ZSTD):o.z?oTxt(o):ovQ(p,o.v,c.q)}</option>`+(o.z&&(xAll()||(MATRIX(p)&&!NOX.includes(p.id)&&!cart.some(k=>optOf(P.find(x=>x.id===k.id),k.o).z)))&&nz(zCity()).trim()!=="להבים"?`<option value="exp" ${optOf(p,c.o).z&&xSel()?"selected":""} ${xOpen()?"":"disabled"}>${XNAME}${zVal()!==null?" - "+esc(zCity())+" ":" – "}${nis(z0(ci)&&xSel()?0:XP)}${xOpen()?"":" (ימים א'–ה' עד 14:00)"}</option>`:"")).join("")}</select></div>`}).join("")+KEEP+covOffer()+balOffer()+(()=>{const {ask,need}=SUM();return BILL()+`<div class="pay">💳 עד 5 תשלומים ללא ריבית</div>${need?'<button type="button" class="zbtn" data-zopen>בחרו יישוב למשלוח</button>':""}${ask?'<p class="fine">חלק מהמחיר נקבע בתיאום מראש, ונעדכן אתכם.</p>':""}`})();
 }
 function openCart(){hideSheet();toast.classList.remove("on");drawCart();cartEl.classList.add("open");document.body.style.overflow="hidden";cartEl.scrollTop=0;cBox().scrollTop=0;}
 function closeCart(){cartEl.classList.remove("open");document.body.style.overflow="";}
@@ -1935,7 +1936,7 @@ document.getElementById("ordForm").addEventListener("submit",e=>{
   if(phE(true)){goF("phone");showF(document.getElementById("phErr"));return;}
   if(zExp&&!xOpen()){zExp=false;drawCart();err.textContent="משלוח אקספרס אפשרי בהזמנה עד 14:00. ההזמנה עודכנה למשלוח רגיל, אפשר לשלוח.";err.hidden=false;return;}
   err.hidden=true;const X=xOn()&&SUM().z?"*** אקספרס – מהיום להיום ***":"";
-  const lines=cart.map((c,i)=>{const p=P.find(x=>x.id===c.id);const o=cAdj(p,optOf(p,c.o));const vv=c.c&&p.colors?p.colors.find(x=>x.n===c.c):null;return `${i+1}. ${p.name}${c.c?" – "+(p.vlab||"צבע")+": "+c.c:""}${vv&&vv.sku||p.sku?` (מק"ט ${vv&&vv.sku||p.sku})`:""} × ${c.q}`+(p.price?` – ${nis(p.price*c.q)}`:"")+`\n   ${o.k==="pick"?"🏬":o.k==="del"?"🚚":"🔧"} ${o.l}${o.z?(X?" - אקספרס":""):": "+ovQ(o.v,c.q)}`;});
+  const lines=cart.map((c,i)=>{const p=P.find(x=>x.id===c.id);const o=cAdj(p,optOf(p,c.o));const vv=c.c&&p.colors?p.colors.find(x=>x.n===c.c):null;return `${i+1}. ${p.name}${c.c?" – "+(p.vlab||"צבע")+": "+c.c:""}${vv&&vv.sku||p.sku?` (מק"ט ${vv&&vv.sku||p.sku})`:""} × ${c.q}`+(p.price?` – ${nis(p.price*c.q)}`:"")+`\n   ${o.k==="pick"?"🏬":o.k==="del"?"🚚":"🔧"} ${o.l}${o.z?(X?" - אקספרס":""):": "+ovQ(p,o.v,c.q)}`;});
   const msg=(X?[X]:[]).concat(["היי כפר השעשועים להבים,","אשמח להזמין:","",...lines,(()=>{const {t,s,ask,z,zv}=SUM();return (z?(X?"🚚 "+XNAME+" ל":"🚚 משלוח ל")+v("city")+": "+(zv===null?"בתיאום":nis(zv))+"\n":"")+"סה\"כ לתשלום: "+nis(t+s)+(ask?" (+ משלוח בתיאום)":"");})(),"","שם: "+v("name"),"טלפון: "+v("phone"),pkAll()?"איסוף עצמי מהחנות בלהבים":"כתובת: "+v("city")+", "+v("street")]).concat(v("notes")?["הערות: "+v("notes")]:[]).join("\n");
   if(msg!==lastMail){lastMail=msg;noP=Promise.resolve(0);try{noP=fetch(MAIL_URL,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:(X?"אקספרס – ":"")+v("name"),phone:ph,items:cart.map(c=>{const p=P.find(x=>x.id===c.id);return p.name+(c.c?" – "+c.c:"")+(c.q>1?" × "+c.q:"");}).join("\n"),total:(()=>{const {t,s,ask}=SUM();return nis(t+s)+(ask?" (+ משלוח בתיאום)":"");})(),order:(X?X+"\n\n":"")+msg.split("\n").slice(X?4:3).join("\n")})}).then(x=>x.json().then(j=>Number(j.no)||0,()=>0),()=>{lastMail="";return 0;});}catch(e){lastMail="";}}
   let wu="https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent(msg);oDone(wu);clearTimeout(waT);
