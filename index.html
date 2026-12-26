@@ -1537,13 +1537,13 @@ const oTxt=o=>!o.z?ov(o.v):!zCity()?(zOther?"בתיאום":nis(ZSTD)):zVal()===n
 function SUM(){let t=0,s=0,ask=false,z=false;cart.forEach(c=>{const p=P.find(x=>x.id===c.id),o=cAdj(p,optOf(p,c.o));t+=(p.price||0)*c.q;if(o.z)z=true;else if(o.v===null)ask=true;else s+=o.v;});
   const need=z&&!zCity(),zv=z?zFee():null;if(zv!==null)s+=zv;else if(z&&!need)ask=true;return {t,s,ask,z,need,zv};}
 /* שורה ברורה מתחת ליישוב: מחיר המשלוח והסכום הכולל. done=סיים להקליד */
-/* אופניים עם פדלים: "מורכב" מופיע בסל רק כשהיישוב הוא להבים */
+/* אופניים עם פדלים: מגיעים מורכבים 100% לכל יישוב */
 const PEDB=p=>p.cat==="bike"&&/^אופני /.test(p.name);
 function zMsg(done){const m=document.getElementById("zMsg"),{t,s,ask,z,zv}=SUM(),c=zCity();
   const arr=cart.some(k=>{const o=optOf(P.find(x=>x.id===k.id),k.o);return o.k==="del"&&!o.z&&o.v===null;});
   if(!c||!cart.length||!(z||arr)||((!z||zv===null)&&!done)){m.hidden=true;return;}
   const ok=z&&zv!==null;
-  const full=ok&&nz(c).trim()==="להבים"&&cart.some(k=>{const p=P.find(x=>x.id===k.id);return PEDB(p)&&optOf(p,k.o).k==="del";});
+  const full=ok&&cart.some(k=>{const p=P.find(x=>x.id===k.id);return PEDB(p)&&optOf(p,k.o).k==="del";});
   const T=[ok?"":z?"מיקום זה למשלוח בתיאום מראש":"המשלוח בתיאום מראש",ok&&xOn()?XNOTE:"",full?"האופניים מגיעים מורכבים 💯":"",ok&&arr?"משלוח הרכב בתיאום מראש, לא כלול בסכום.":""].filter(Boolean);
   m.innerHTML=T.map(x=>`<small>${x}</small>`).join("");m.hidden=!T.length;}
 /* לוחצים "משלוח" וקופצת רשימת היישובים עם המחירים */
@@ -1701,7 +1701,7 @@ function drawGrid(){
        <h3>${esc(p.name)}</h3>
        ${p.vlab?`<div class="cdots"><span>${p.vlab==="מידה"?"גדלים":p.vlab}: ${p.colors.map(c=>c.n.replace(" אינץ'","")).join(" · ")} אינץ'</span></div>`:p.colors?`<div class="cdots">${p.colors.map((c,i)=>`<button type="button" class="dot" data-pid="${p.id}" data-ci="${i}" aria-label="${esc(c.n)}" aria-pressed="${i===(CSEL[p.id]||0)}" style="background:${c.sw}"></button>`).join("")}<span class="cdn">${esc(p.colors[CSEL[p.id]||0].n)}</span></div>`:""}
        ${p.price?`${ORIG[p.id]?`<div class="sbox"><div class="srow"><span class="snow">${nis(p.price)}</span><span class="swas">${nis(ORIG[p.id])}</span></div><div class="sdate">⏰ המבצע עד ${SALE_ENDS[p.id]||SALE_END}</div></div>`:`<div class="cprice">${nis(p.price)}</div>`}`:`<div class="cprice ask">מחיר בטלפון</div>`}
-       ${PEDB(p)?`<div class="casm">🚲 מורכב 100% *</div>`:ASMC(p)?`<div class="casm">${/^אופנוע/.test(p.name)?"🏍️":/^(בימבה|וספה)/.test(p.name)?"🛵":"🚗"} מורכב 100%</div>`:""}<ul>${p.hi.map(h=>`<li>${CHECK}<span>${esc(h)}</span></li>`).join("")}</ul>
+       ${PEDB(p)?`<div class="casm">🚲 מורכב 100%</div>`:ASMC(p)?`<div class="casm">${/^אופנוע/.test(p.name)?"🏍️":/^(בימבה|וספה)/.test(p.name)?"🛵":"🚗"} מורכב 100%</div>`:""}<ul>${p.hi.map(h=>`<li>${CHECK}<span>${esc(h)}</span></li>`).join("")}</ul>
        <div class="cbtns"><a class="btn" href="#p-${p.id}">לכל הפרטים</a><button class="btn add" data-add="${p.id}">🛒 הוסף לסל</button></div>
      </div>
    </article>`).join("");
@@ -1743,7 +1743,7 @@ function openP(p,at){
      <div class="pinfo">
        ${p.blogo&&p.cat==="cars"?"":`<span class="brandn">${esc(p.brand)}</span>`}
        <h2 id="pTitle">${esc(p.name)}</h2>
-       ${ORIG[p.id]?`<div class="sbox big"><span class="stag">🔥 מחיר מבצע</span><div class="srow"><span class="snow">${nis(p.price)}</span><span class="swas">${nis(ORIG[p.id])}</span></div><div class="sdate">⏰ המבצע בתוקף עד ${SALE_ENDS[p.id]||SALE_END}</div></div>`:""}<div class="pprice${ORIG[p.id]?" onsale":""}">${p.price&&!ORIG[p.id]?nis(p.price):(p.price?"":"מחיר בטלפון")}${p.sku?`<small>מק"ט ${esc(p.sku)}</small>`:""}</div>${RKT(p)?`<p class="pnote">* זוג מחבטים וכדורים במתנה</p>`:""}${PNOTE[p.id]?`<p class="pnote">${esc(PNOTE[p.id])}</p>`:""}${PEDB(p)||ASMC(p)?`<div class="asmnote">${p.asm||(ASMC(p)?"מגיע מורכב 100% 💯":"* מגיע מורכב 💯")}</div>`:CARC(p)?`<div class="asmnote">📦 מגיע בקרטון</div>`:""}
+       ${ORIG[p.id]?`<div class="sbox big"><span class="stag">🔥 מחיר מבצע</span><div class="srow"><span class="snow">${nis(p.price)}</span><span class="swas">${nis(ORIG[p.id])}</span></div><div class="sdate">⏰ המבצע בתוקף עד ${SALE_ENDS[p.id]||SALE_END}</div></div>`:""}<div class="pprice${ORIG[p.id]?" onsale":""}">${p.price&&!ORIG[p.id]?nis(p.price):(p.price?"":"מחיר בטלפון")}${p.sku?`<small>מק"ט ${esc(p.sku)}</small>`:""}</div>${RKT(p)?`<p class="pnote">* זוג מחבטים וכדורים במתנה</p>`:""}${PNOTE[p.id]?`<p class="pnote">${esc(PNOTE[p.id])}</p>`:""}${PEDB(p)||ASMC(p)?`<div class="asmnote">${p.asm||"מגיע מורכב 100% 💯"}</div>`:CARC(p)?`<div class="asmnote">📦 מגיע בקרטון</div>`:""}
        <p class="lead">${esc(p.lead)}</p>
        ${p.about.length?`<div class="about"><h3>על המוצר</h3>${p.about.map(x=>`<p>${esc(x)}</p>`).join("")}</div>`:""}
        <ul class="hl">${p.hi.map(h=>`<li>${CHECK}<span>${esc(h)}</span></li>`).join("")}</ul>
@@ -1760,7 +1760,7 @@ function openP(p,at){
        ${p.inc.length?`<div class="box"><h3>מה כלול</h3><ul>${p.inc.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
        <div class="box ship"><h3>חשוב לדעת על ההובלה</h3><ul>${(MATRIX(p)&&!["bike","tramp","yard"].includes(p.cat)?["אספקה: 7 ימי עסקים.","אפשר גם לאסוף מהסניף בלהבים."]:ARR(p)?[MATRIX(p)?"אספקה: 7 ימי עסקים.":ZON(p)?"מועד המשלוח בתיאום מראש.":"משלוח בתיאום מראש.",...DTERMS.slice(1)]:p.dlv?["אספקה: "+p.dlv+".",...DTERMS.slice(1)]:DTERMS).filter(t=>!CRT(p)||!t.startsWith("הרכבה")).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
        ${p.war.length?`<div class="box"><h3>אחריות</h3><ul>${p.war.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
-       <div class="warn"><b>חשוב לדעת</b>${p.warn.map(w=>`<p>${esc(w)}</p>`).join("")}<p>התמונות להמחשה בלבד.</p>${PEDB(p)?"<p>* במשלוח ליישובים אחרים (מחוץ ללהבים): האופניים מגיעים מורכבים 95%. נשאר לחבר פדלים ופעמון, ליישר את ההגה ולהדק היטב. צריך עזרה? אנחנו זמינים בטלפון.</p>":""}</div>
+       <div class="warn"><b>חשוב לדעת</b>${p.warn.map(w=>`<p>${esc(w)}</p>`).join("")}<p>התמונות להמחשה בלבד.</p></div>
      </div>
    </div>`;
   sheet.classList.add("open"); document.body.style.overflow="hidden"; sheet.scrollTop=0;
