@@ -711,11 +711,13 @@ body>header.top,body>section{max-width:1680px!important}
         <div class="cty"><label>יישוב *<input name="city" id="cty" autocomplete="off" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ctyL"></label><ul id="ctyL" role="listbox" aria-label="יישובים" hidden></ul><button type="button" class="zch" id="zCh" data-zopen hidden>שינוי</button></div>
         <div class="zmsg" id="zMsg" role="status" hidden></div>
         <label class="lst">רחוב ומספר בית *<input name="street" autocomplete="street-address" required></label>
+        <label class="lem">מייל *<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" required aria-describedby="emErr"></label>
+        <p class="phe eme" id="emErr" role="alert" hidden>כתובת המייל לא תקינה</p>
         <label class="lnm">שם מלא *<input name="name" autocomplete="name" required></label>
         <label class="lph">טלפון *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05X-XXXXXXX" aria-describedby="phErr"></label>
         <p class="phe" id="phErr" role="alert" hidden>מספר הטלפון לא תקין</p>
 <style>#sheet .padr{display:block;font-size:12.5px;color:#666;font-weight:400;line-height:1.4}#cart .cbody{padding:8px 16px 22px}#cart .phead{padding:7px 16px}#cart .phead .close{width:38px;height:38px}#cart .citem{grid-template-columns:60px 1fr auto;gap:6px 10px;padding:6px 0 10px}#cart .citem img{width:60px;height:48px}#cart .citem .nm{font-size:14px!important;line-height:1.3}#cart .citem .nm small{font-weight:400;font-size:12.5px;color:#666}#cart .citem .cip{font-size:14px}
-#ordForm{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:0 10px;margin-top:4px}#ordForm>*{grid-column:1/-1}#ordForm>.cty{grid-column:span 8;order:1}#ordForm>.lst{grid-column:span 12;order:2}#ordForm>.zmsg{order:3}#ordForm>.lnm,#ordForm>.lph{grid-column:span 10;order:4}#ordForm>.phe{order:5}#ordForm>.lnt{order:6}#ordForm>.err{order:7}#ordForm>.btn{order:8}#ordForm>.ordnote{order:9}#ordForm>.fine{order:10}
+#ordForm{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:0 10px;margin-top:4px}#ordForm>*{grid-column:1/-1}#ordForm>.cty{grid-column:span 8;order:1}#ordForm>.lst{grid-column:span 12;order:2}#ordForm>.zmsg,#ordForm>.lem,#ordForm>.eme{order:3}#ordForm [name=email]{direction:ltr;text-align:right}#ordForm>.lnm,#ordForm>.lph{grid-column:span 10;order:4}#ordForm>.phe:not(.eme){order:5}#ordForm>.lnt{order:6}#ordForm>.err{order:7}#ordForm>.btn{order:8}#ordForm>.ordnote{order:9}#ordForm>.fine{order:10}
 #ordForm.pk>.cty,#ordForm.pk>.lst,#ordForm.pk>.zmsg{display:none}#cart #ordForm label{margin-bottom:9px}#cart #ordForm input{padding:9px 11px}.cty ul{inset-inline:0 auto!important;width:min(300px,78vw)}.zch{position:absolute;top:-8px;left:0;min-height:34px;padding:4px 2px;border:0;background:none;color:#555;font:14px Rubik,Arial,sans-serif;text-decoration:underline;cursor:pointer}.zch[hidden]{display:none}
 #cart .qty{display:grid;grid-template-columns:auto auto auto;justify-items:center;align-items:center;gap:2px 7px}#cart .qty .rm{grid-column:1/-1;margin:0;padding:4px 8px}#ordForm input.ok:focus{outline-color:#3fa66a}#ordForm input.ok{border-color:#3fa66a!important;box-shadow:0 0 0 1px rgba(63,166,106,.25)}
 @keyframes zgo3{0%,100%{box-shadow:0 0 0 0 rgba(21,128,61,.6);transform:scale(1)}50%{box-shadow:0 0 0 12px rgba(21,128,61,0);transform:scale(1.025)}}.zgo3{animation:zgo3 .8s ease-in-out 3}@media(prefers-reduced-motion:reduce){.zgo3{animation:none;outline:3px solid #3fa66a;outline-offset:2px}}
@@ -1580,7 +1582,7 @@ function showF(el){const b=cBox(),v=window.visualViewport,vh=Math.min(v?v.height
 function showN(el){const go=()=>{if(document.activeElement!==el)return;const b=cBox(),v=window.visualViewport,R=b.getBoundingClientRect(),vh=Math.min(v?v.height+v.offsetTop:innerHeight,R.bottom),h=b.querySelector(".chead")||b.firstElementChild,top=Math.max(R.top,h&&h.getBoundingClientRect().bottom<R.top+140?h.getBoundingClientRect().bottom:R.top),d=Math.min(document.querySelector("#ordForm [type=submit]").getBoundingClientRect().bottom+18-vh,(el.closest("label")||el).getBoundingClientRect().top-top-10);if(d>2)b.scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});};go();setTimeout(go,450);}
 function goF(n){const el=document.getElementById("ordForm").elements[n];el.focus({preventScroll:true});showF(el);}
 /* אחרי "קנה עכשיו": הסמן עומד בשדה הריק הראשון, והסל נראה מעליו */
-function firstF(){const f=document.getElementById("ordForm").elements,n=(pkAll()?["name","phone"]:["city","street","name","phone"]).find(k=>!f[k].value.trim());if(n)goF(n);}
+function firstF(){const f=document.getElementById("ordForm").elements,n=(pkAll()?["email","name","phone"]:["city","street","email","name","phone"]).find(k=>!f[k].value.trim());if(n)goF(n);}
 if(window.visualViewport)visualViewport.addEventListener("resize",()=>{const a=document.activeElement;if(a&&a.form&&a.form.id==="ordForm"&&a.name!=="city")showF(a);});
 function zNext(){if(zFrom==="cart"){firstF();return;}
   const b=document.querySelector("#sheet .btn.add.big");if(!b)return;b.scrollIntoView({behavior:"smooth",block:"center"});b.classList.remove("zgo");void b.offsetWidth;b.classList.add("zgo");}
@@ -1847,7 +1849,7 @@ const balPn=()=>balOn?`<div class="balp"><div class="bals">${balCs.map((n,i)=>`<
 const balOffer=()=>balMx().length?`<div class="balx" role="group" aria-label="בלון למתנה"><h4>להוסיף בלון למתנה? <span>מנופח בהליום</span></h4><div class="balr">${BALS.map(p=>`<button type="button" data-ba="${p.id}"${p.colors?` aria-expanded="${balOn}"`:""}><img src="${p.colors?"img/bo-all.jpg":esc(p.imgs[0])}" alt=""><span>${p.colors?"בלוני מספר 0-9":esc(p.name)}</span><b>${nis(p.price)}</b></button>`).join("")}</div>${balPn()}</div>`:"";
 const balAdd=(id,n)=>{const h=cart.find(c=>c.id===id&&(c.c||"")===(n||""));if(h)h.q++;else cart.push(n?{id,q:1,o:"pick",c:n}:{id,q:1,o:"pick"});balNew=id+(n||"");saveCart();updFab();balRe();balNew="";showToast(n?"נוסף: בלון "+n:"הבלון נוסף לסל");};
 /* הסל התרוקן: פרטי הלקוח נמחקים */
-const cClean=()=>{const f=document.getElementById("ordForm");f.reset();zFresh();vF();f.querySelectorAll(".bad").forEach(x=>{x.classList.remove("bad");x.removeAttribute("aria-invalid");});["ordErr","phErr"].forEach(i=>document.getElementById(i).hidden=true);};
+const cClean=()=>{const f=document.getElementById("ordForm");f.reset();zFresh();vF();f.querySelectorAll(".bad").forEach(x=>{x.classList.remove("bad");x.removeAttribute("aria-invalid");});["ordErr","phErr","emErr"].forEach(i=>document.getElementById(i).hidden=true);};
 const balRe=()=>{const y=cBox().scrollTop;drawCart();cBox().scrollTop=y;};
 const saveCart=()=>{balSync();try{sessionStorage.setItem(CK,JSON.stringify(cart));}catch(e){}};
 const cartEl=document.getElementById("cart"), fab=document.getElementById("cartFab"), toast=document.getElementById("toast");
@@ -1920,32 +1922,37 @@ i.addEventListener("keydown",e=>{if(l.hidden)return;const n=R.length;
   else if(e.key==="Enter"){e.preventDefault();e.stopImmediatePropagation();pick(on<0?0:on);zFrom="cart";zNext();}else if(e.key==="Escape"){e.stopPropagation();hide();}});}
 /* שדה תקין מקבל מסגרת ירוקה עדינה. כשהכול תקין, כפתור השליחה מהבהב 3 פעמים */
 let vAll=false;
-function vF(e){const f=document.getElementById("ordForm"),x=f.elements,live=e&&e.type==="input"?e.target.name:"",T={city:v=>v.length>1,street:v=>v.length>1,name:v=>v.length>1,phone:PHV};let all=true;
+function vF(e){const f=document.getElementById("ordForm"),x=f.elements,live=e&&e.type==="input"?e.target.name:"",T={city:v=>v.length>1,street:v=>v.length>1,email:EMV,name:v=>v.length>1,phone:PHV};let all=true;
   if(pkAll()){delete T.city;delete T.street;}
   for(const k in T){const ok=T[k](x[k].value.trim());if(!ok)all=false;if(!ok||k!==live||k==="phone")x[k].classList.toggle("ok",ok);}
-  if(all&&!vAll&&live!=="name"&&live!=="street"&&live!=="city"){vAll=true;const b=f.querySelector("[type=submit]");b.classList.remove("zgo3");void b.offsetWidth;b.classList.add("zgo3");showF(f.querySelector(".ordnote"));}
+  if(all&&!vAll&&live!=="name"&&live!=="street"&&live!=="email"&&live!=="city"){vAll=true;const b=f.querySelector("[type=submit]");b.classList.remove("zgo3");void b.offsetWidth;b.classList.add("zgo3");showF(f.querySelector(".ordnote"));}
   if(!all)vAll=false;}
 {const f=document.getElementById("ordForm");f.addEventListener("input",vF);f.addEventListener("focusout",vF);f.addEventListener("change",vF);/* לחיצה על שליחה: הדף לא זז מתחת לאצבע */f.querySelector("[type=submit]").addEventListener("pointerdown",()=>{vAll=true;});}
 /* טלפון: נייד 10 ספרות או קווי 9 ספרות */
 const PHV=s=>/^(0(5\d|7\d)\d{7}|0[23489]\d{7})$/.test(s.replace(/[^\d+]/g,"").replace(/^(\+|00)?972/,"0").replace(/^00/,"0"));
 function phE(show){const x=document.getElementById("ordForm").elements.phone,e=document.getElementById("phErr"),bad=!!x.value.trim()&&!PHV(x.value);if(!bad||show){e.hidden=!bad;x.classList.toggle("bad",bad);x.setAttribute("aria-invalid",bad);}return bad;}
 {const x=document.getElementById("ordForm").elements.phone;x.addEventListener("blur",()=>phE(true));x.addEventListener("input",()=>phE(false));}
+/* מייל: שם, @, דומיין וסיומת. שגיאות הקלדה נפוצות כמו gmail.con לא עוברות */
+const EMV=s=>{s=s.trim().toLowerCase();return s.length<255&&/^[a-z0-9_%+'-]+(\.[a-z0-9_%+'-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(s)&&!/\.(con|cmo|ocm|comm|coom)$/.test(s)&&!/@gmail\.(?!com$)/.test(s);};
+function emE(show){const x=document.getElementById("ordForm").elements.email,e=document.getElementById("emErr"),bad=!!x.value.trim()&&!EMV(x.value);if(!bad||show){e.hidden=!bad;x.classList.toggle("bad",bad);x.setAttribute("aria-invalid",bad);}return bad;}
+{const x=document.getElementById("ordForm").elements.email;x.addEventListener("blur",()=>emE(true));x.addEventListener("input",()=>emE(false));}
 /* Enter במקלדת עובר לשדה הבא במקום לשלוח */
-{const f=document.getElementById("ordForm"),N=["city","street","name","phone"];N.forEach((k,n)=>{const x=f.elements[k];x.enterKeyHint=n<3?"next":"done";x.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.defaultPrevented||e.isComposing)return;e.preventDefault();
-  if(n<3){goF(N[n+1]);showN(f.elements[N[n+1]]);}else if(phE(true)){showF(document.getElementById("phErr"));}else{x.blur();const b=f.querySelector("[type=submit]");b.focus({preventScroll:true});showF(f.querySelector(".ordnote"));}});});}
+{const f=document.getElementById("ordForm"),N=["city","street","email","name","phone"];N.forEach((k,n)=>{const x=f.elements[k];x.enterKeyHint=n<4?"next":"done";x.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.defaultPrevented||e.isComposing)return;e.preventDefault();
+  if(k==="email"&&emE(true)){showF(document.getElementById("emErr"));}else if(n<4){goF(N[n+1]);showN(f.elements[N[n+1]]);}else if(phE(true)){showF(document.getElementById("phErr"));}else{x.blur();const b=f.querySelector("[type=submit]");b.focus({preventScroll:true});showF(f.querySelector(".ordnote"));}});});}
 /* עותק של כל הזמנה נשלח למייל של החנות */
 const MAIL_URL="https://script.google.com/macros/s/AKfycbxNZrCrppR3SJio5h2DEEfa3ELmTg47-y1W5pAJ7m2B_ugBnG9PQyty6Hjf59CPGSREkA/exec";let lastMail="",noP=Promise.resolve(0);
 document.getElementById("ordForm").addEventListener("submit",e=>{
   e.preventDefault();const f=e.target, v=k=>f.elements[k].value.trim(), err=document.getElementById("ordErr");
-  const miss=[["city","יישוב"],["street","רחוב ומספר בית"],["name","שם מלא"],["phone","טלפון"]].filter(([k])=>!v(k)&&!(pkAll()&&(k==="city"||k==="street"))).map(x=>x[1]);
+  const miss=[["city","יישוב"],["street","רחוב ומספר בית"],["email","מייל"],["name","שם מלא"],["phone","טלפון"]].filter(([k])=>!v(k)&&!(pkAll()&&(k==="city"||k==="street"))).map(x=>x[1]);
   const ph=v("phone").replace(/[^0-9+]/g,"");
   if(miss.length){err.textContent="חסר: "+miss.join(", ");err.hidden=false;firstF();return;}
+  if(emE(true)){goF("email");showF(document.getElementById("emErr"));return;}
   if(phE(true)){goF("phone");showF(document.getElementById("phErr"));return;}
   if(zExp&&!xOpen()){zExp=false;drawCart();err.textContent="משלוח אקספרס אפשרי בהזמנה עד 14:00. ההזמנה עודכנה למשלוח רגיל, אפשר לשלוח.";err.hidden=false;return;}
   err.hidden=true;const X=xOn()&&SUM().z?"*** אקספרס – מהיום להיום ***":"";
   const lines=cart.map((c,i)=>{const p=P.find(x=>x.id===c.id);const o=cAdj(p,optOf(p,c.o));const vv=c.c&&p.colors?p.colors.find(x=>x.n===c.c):null;return `${i+1}. ${p.name}${c.c?" – "+(p.vlab||"צבע")+": "+c.c:""}${vv&&vv.sku||p.sku?` (מק"ט ${vv&&vv.sku||p.sku})`:""} × ${c.q}`+(p.price?` – ${nis(p.price*c.q)}`:"")+`\n   ${o.k==="pick"?"🏬":o.k==="del"?"🚚":"🔧"} ${o.l}${o.z?(X?" - אקספרס":""):": "+ovQ(p,o,i)}`;});
-  const msg=(X?[X]:[]).concat(["היי כפר השעשועים להבים,","אשמח להזמין:","",...lines,(()=>{const {t,s,ask,z,zv}=SUM();return (z?(X?"🚚 "+XNAME+" ל":"🚚 משלוח ל")+v("city")+": "+(zv===null?"בתיאום":nis(zv))+"\n":"")+"סה\"כ לתשלום: "+nis(t+s)+(ask?" (+ משלוח בתיאום)":"");})(),"","שם: "+v("name"),"טלפון: "+v("phone"),pkAll()?"איסוף עצמי מהחנות בלהבים":"כתובת: "+v("city")+", "+v("street")]).concat(v("notes")?["הערות: "+v("notes")]:[]).join("\n");
-  if(msg!==lastMail){lastMail=msg;noP=Promise.resolve(0);try{noP=fetch(MAIL_URL,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:(X?"אקספרס – ":"")+v("name"),phone:ph,items:cart.map(c=>{const p=P.find(x=>x.id===c.id);return p.name+(c.c?" – "+c.c:"")+(c.q>1?" × "+c.q:"");}).join("\n"),total:(()=>{const {t,s,ask}=SUM();return nis(t+s)+(ask?" (+ משלוח בתיאום)":"");})(),order:(X?X+"\n\n":"")+msg.split("\n").slice(X?4:3).join("\n")})}).then(x=>x.json().then(j=>Number(j.no)||0,()=>0),()=>{lastMail="";return 0;});}catch(e){lastMail="";}}
+  const msg=(X?[X]:[]).concat(["היי כפר השעשועים להבים,","אשמח להזמין:","",...lines,(()=>{const {t,s,ask,z,zv}=SUM();return (z?(X?"🚚 "+XNAME+" ל":"🚚 משלוח ל")+v("city")+": "+(zv===null?"בתיאום":nis(zv))+"\n":"")+"סה\"כ לתשלום: "+nis(t+s)+(ask?" (+ משלוח בתיאום)":"");})(),"","שם: "+v("name"),"טלפון: "+v("phone"),"מייל: "+v("email"),pkAll()?"איסוף עצמי מהחנות בלהבים":"כתובת: "+v("city")+", "+v("street")]).concat(v("notes")?["הערות: "+v("notes")]:[]).join("\n");
+  if(msg!==lastMail){lastMail=msg;noP=Promise.resolve(0);try{noP=fetch(MAIL_URL,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:(X?"אקספרס – ":"")+v("name"),phone:ph,email:v("email"),items:cart.map(c=>{const p=P.find(x=>x.id===c.id);return p.name+(c.c?" – "+c.c:"")+(c.q>1?" × "+c.q:"");}).join("\n"),total:(()=>{const {t,s,ask}=SUM();return nis(t+s)+(ask?" (+ משלוח בתיאום)":"");})(),order:(X?X+"\n\n":"")+msg.split("\n").slice(X?4:3).join("\n")})}).then(x=>x.json().then(j=>Number(j.no)||0,()=>0),()=>{lastMail="";return 0;});}catch(e){lastMail="";}}
   let wu="https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent(msg);oDone(wu);clearTimeout(waT);
   /* וואטסאפ לא נפתח לבד. רק אם ההזמנה לא נקלטה (אין מספר הזמנה) הוא נפתח כגיבוי */
   const me=++waN,go=()=>{if(me!==waN)return;waN++;clearTimeout(waT);const w=window.open(wu,"_blank");if(w)try{w.opener=null;}catch(e){}else if(matchMedia("(pointer:coarse)").matches)location.href=wu;};waT=setTimeout(go,25000);
