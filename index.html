@@ -1526,7 +1526,7 @@ const MATRIX = p => ["bal","bike","scoot","kscoot","escoot"].includes(p.cat)||p.
 const NOX = ["8657273"];
 const RKT = p => ["out","in"].includes(p.cat) && (p.inc||[]).some(x=>x.includes("מחבט"));
 const nis = n => { n=Math.round(n*100)/100; return n.toLocaleString("en-US",Number.isInteger(n)?{}:{minimumFractionDigits:2,maximumFractionDigits:2})+" ₪"; };
-const ASKA=["out","in","poker","pool","fit","goal"];
+const NOASM=["6481884","1983200"];const ASKA=["out","in","poker","pool","fit","goal"];
 const num = s => s==="חינם"?0:parseInt(String(s).replace(/[^0-9]/g,""))||0;
 const nz=t=>t.replace(/["'׳״()]/g,"").replace(/[-־\s]+/g," ").replace(/יי/g,"י").replace(/וו/g,"ו").replace(/^ /,"");
 /* משלוח של החנות לפי יישוב, מחיר אחד לכל ההזמנה. לשינוי מחיר מעדכנים כאן בלבד. רכבים ממונעים ומכוניות קארטינג: בתיאום מראש */
@@ -1621,7 +1621,7 @@ function OPTS(p){
   const o=[{k:"pick",l:"איסוף עצמי מהחנות בלהבים",v:0}];
   if(p.asmOnly&&p.ship){return [{k:"del",l:"הובלה והרכבה",v:num(p.ship.d)}];}
   if(p.ship){const d=num(p.ship.d);o.push({k:"del",l:"הובלה עד הבית",v:d});
-    p.ship.a.forEach((x,i)=>o.push({k:"asm"+i,l:"הובלה + "+x[0],v:d+x[1]}));
+    if(NOASM.includes(p.id))return o;p.ship.a.forEach((x,i)=>o.push({k:"asm"+i,l:"הובלה + "+x[0],v:d+x[1]}));
     if(!p.ship.a.length&&ASKA.includes(p.cat)) o.push({k:"asm0",l:"הובלה + הרכבה",v:null});}
   else {o.push({k:"del",l:"משלוח",v:null,z:ZON(p)});}
   return o;}
@@ -1793,7 +1793,7 @@ function openP(p,at){
        <div class="box"><h3>מפרט</h3><ul>${p.feats.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>
        ${(p.dims||DIMS).length?`<div class="box"><h3>מידות</h3><dl class="dims">${(p.dims||DIMS).map(g=>`<dt class="sub">${esc(g.t)}</dt>${g.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}`).join("")}</dl></div>`:""}
        ${p.inc.length?`<div class="box"><h3>מה כלול</h3><ul>${p.inc.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
-       <div class="box ship"><h3>חשוב לדעת על ההובלה</h3><ul>${(MATRIX(p)&&!["bike","tramp","yard"].includes(p.cat)?["אספקה: 7 ימי עסקים.","אפשר גם לאסוף מהסניף בלהבים."]:ARR(p)?[MATRIX(p)?"אספקה: 7 ימי עסקים.":ZON(p)?"מועד המשלוח בתיאום מראש.":"משלוח בתיאום מראש.",...DTERMS.slice(1)]:p.dlv?["אספקה: "+p.dlv+".",...DTERMS.slice(1)]:DTERMS).filter(t=>!CRT(p)||!t.startsWith("הרכבה")).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+       <div class="box ship"><h3>חשוב לדעת על ההובלה</h3><ul>${(MATRIX(p)&&!["bike","tramp","yard"].includes(p.cat)?["אספקה: 7 ימי עסקים.","אפשר גם לאסוף מהסניף בלהבים."]:ARR(p)?[MATRIX(p)?"אספקה: 7 ימי עסקים.":ZON(p)?"מועד המשלוח בתיאום מראש.":"משלוח בתיאום מראש.",...DTERMS.slice(1)]:p.dlv?["אספקה: "+p.dlv+".",...DTERMS.slice(1)]:DTERMS).filter(t=>!(CRT(p)||NOASM.includes(p.id))||!t.startsWith("הרכבה")).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
        ${p.war.length?`<div class="box"><h3>אחריות</h3><ul>${p.war.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
        <div class="warn"><b>חשוב לדעת</b>${p.warn.map(w=>`<p>${esc(w)}</p>`).join("")}<p>התמונות להמחשה בלבד.</p></div>
      </div>
