@@ -6,7 +6,7 @@ const U="https://script.google.com/macros/s/AKfycbxNZrCrppR3SJio5h2DEEfa3ELmTg47
 const say=(t,c)=>{$("m").textContent=t;$("m").className=c||"";};
 async function go(s,auto){if(busy)return;busy=true;say(s===""?"רגע...":"שומר...");document.querySelectorAll("button").forEach(b=>b.disabled=true);
   try{const c=new AbortController(),t=setTimeout(()=>c.abort(),25000),j=await(await fetch(U,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"set",o:q.get("o"),k:q.get("k"),s,auto}),signal:c.signal})).json();clearTimeout(t);
-    if(j.r!=="ok")say("ההזמנה לא נמצאה","no");else{draw(j);const hit=s!==""&&String(j.s)===String(s);say(hit?"✓ "+ST[j.s]+" – הלקוח רואה את זה באתר":s!==""?"ההזמנה כבר מסומנת: "+ST[j.s]:"הסטטוס כרגע: "+ST[j.s],hit?"ok":"");}
+    if(j.r!=="ok")say("ההזמנה לא נמצאה","no");else{draw(j);const hit=s!==""&&String(j.s)===String(s);say(hit?"✓ "+ST[j.s]+" – הלקוח רואה את זה בקטלוג":s!==""?"ההזמנה כבר מסומנת: "+ST[j.s]:"הסטטוס כרגע: "+ST[j.s],hit?"ok":"");}
   }catch(e){say("לא נשמר. בדקו שיש אינטרנט ונסו שוב.","no");if(!$("b").children.length){const b=document.createElement("button");b.textContent="ניסיון נוסף";b.onclick=()=>{b.remove();go(s,auto);};$("m").after(b);}}
   busy=false;document.querySelectorAll("button").forEach(b=>b.disabled=false);}
 function draw(j){$("d").hidden=false;$("t").textContent=(j.no?"הזמנה "+j.no+" – ":"")+j.n;$("p").textContent=j.p+"\n"+j.i+(j.m?"\nסה\"כ "+j.m:"");$("w").href="https://wa.me/"+j.p.replace(/\D/g,"").replace(/^0/,"972");
