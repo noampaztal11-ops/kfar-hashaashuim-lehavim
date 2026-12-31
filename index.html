@@ -535,7 +535,7 @@ addEventListener("hashchange",go);addEventListener("popstate",go);if(location.ha
   <p><b>למה הם משמשים:</b> טיפול בהזמנה, תשלום, משלוח, הרכבה, שירות ואחריות. לא נשלח פרסומות בלי הסכמה נפרדת.</p>
   <p><b>למי הם מועברים:</b> רק למי שצריך אותם לביצוע ההזמנה: ספקים, מובילים ומרכיבים, חברת הסליקה, ושירותי המחשוב שבהם ההזמנה נשלחת ונשמרת (Google, ובפנייה בוואטסאפ גם WhatsApp). בנוסף, הפרטים יימסרו אם החוק מחייב זאת. הפרטים לא נמכרים.</p>
   <p><b>תשלום:</b> פרטי כרטיס אשראי לא נמסרים בקטלוג. התשלום מתבצע בקישור מאובטח שנשלח ללקוח.</p>
-  <p><b>שימוש בקטלוג:</b> תוכן הסל נשמר במכשיר שלכם. הקטלוג סופר כניסות בעזרת שירות GoatCounter, לצורך סטטיסטיקה בלבד.</p>
+  <p><b>שימוש בקטלוג:</b> תוכן הסל נשמר במכשיר שלכם. הקטלוג סופר כניסות, אילו מוצרים נצפו ונוספו לסל ולחיצות על יצירת קשר והזמנה, בלי פרטים מזהים, בעזרת שירות GoatCounter ולצורך סטטיסטיקה בלבד.</p>
   <p><b>שמירת הפרטים:</b> הפרטים נשמרים כל עוד הם נדרשים לטיפול בהזמנה, לשירות ולאחריות, ולפי דרישות החוק.</p>
   <p><b>עיון, תיקון ומחיקה:</b> אפשר לבקש לראות את הפרטים שלכם, לתקן או למחוק אותם, בטלפון <a href="tel:088556682"><bdi dir="ltr">08-855-6682</bdi></a> או במייל <a href="mailto:noampaztal11@gmail.com"><bdi dir="ltr">noampaztal11@gmail.com</bdi></a>.</p>
   <p>תאריך עדכון: 26.12.2026</p>
@@ -1773,7 +1773,11 @@ addEventListener("keydown",e=>{if(X.hidden)return;if(e.key==="Escape"){e.stopImm
 
 const sheet = document.getElementById("sheet"), pc = document.getElementById("pContent");
 let lastFocus = null;
-function openP(p,at){
+/* ספירה אנונימית: אילו מוצרים נפתחו ונוספו לסל. בלי פרטים מזהים */
+const TKQ=[],TKS=new Set();const TK=(path,title)=>{try{if(TKS.has(path))return;TKS.add(path);const c=window.goatcounter;c&&c.count?c.count({path,title,event:true}):TKQ.push([path,title]);}catch(e){}};
+{let n=0;const t=setInterval(()=>{const c=window.goatcounter;if(c&&c.count){clearInterval(t);TKQ.splice(0).forEach(([path,title])=>{try{c.count({path,title,event:true});}catch(e){}});}else if(++n>40)clearInterval(t);},500);}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href");if(h.startsWith("tel:"))TK("step-phone","לחצו על הטלפון");else if(/wa\.me|whatsapp/.test(h))TK("step-whatsapp","לחצו על וואטסאפ");},true);
+function openP(p,at){if(p&&p.id)TK("p-"+p.id,"צפייה: "+p.name);
   try{zFresh();}catch(e){}
   pc.innerHTML = `
    <div class="pbody">
@@ -1883,7 +1887,7 @@ const cartEl=document.getElementById("cart"), fab=document.getElementById("cartF
 function cartCount(){return cart.reduce((a,c)=>a+c.q,0);}
 function updFab(){const n=cartCount();document.getElementById("cartN").textContent=n;fab.hidden=n===0;{const b=document.getElementById("hCartN");b.textContent=n;b.hidden=n===0;document.getElementById("hCart").setAttribute("aria-label",n?"סל הקניות, "+n+" מוצרים":"סל הקניות");}}
 let tt;function showToast(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2200);}
-function addToCart(id,o,col,now){const p=P.find(x=>x.id===id);o=o||(PICKD(p)?"pick":"del");col=col||"";const c=cart.find(x=>x.id===id&&(x.c||"")===col);if(c){if(!now)c.q++;c.o=o;}else cart.push(col?{id,q:1,o,c:col}:{id,q:1,o});saveCart();updFab();if(location.hash.startsWith("#p-"))history.replaceState(null,"",location.pathname+location.search);openCart();cartEl.querySelector(".citem:last-of-type")?.classList.add("justadded");if(now){cBox().scrollTop=0;firstF();}}
+function addToCart(id,o,col,now){const p=P.find(x=>x.id===id);if(p)TK("cart-"+id,"לסל: "+p.name);o=o||(PICKD(p)?"pick":"del");col=col||"";const c=cart.find(x=>x.id===id&&(x.c||"")===col);if(c){if(!now)c.q++;c.o=o;}else cart.push(col?{id,q:1,o,c:col}:{id,q:1,o});saveCart();updFab();if(location.hash.startsWith("#p-"))history.replaceState(null,"",location.pathname+location.search);openCart();cartEl.querySelector(".citem:last-of-type")?.classList.add("justadded");if(now){cBox().scrollTop=0;firstF();}}
 /* כיסוי שנוסע יחד עם שולחן פינג פונג: בלי תוספת הובלה */
 const covFree=()=>cart.some(c=>{const p=P.find(x=>x.id===c.id);return p&&["out","in"].includes(p.cat)&&optOf(p,c.o).k!=="pick";});
 const cAdj=(p,o)=>o;
@@ -1967,6 +1971,7 @@ function emE(show){const x=document.getElementById("ordForm").elements.email,e=d
 {const f=document.getElementById("ordForm"),N=["city","street","email","name","phone"];N.forEach((k,n)=>{const x=f.elements[k];x.enterKeyHint=n<4?"next":"done";x.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.defaultPrevented||e.isComposing)return;e.preventDefault();
   if(k==="email"&&emE(true)){showF(document.getElementById("emErr"));}else if(n<4){goF(N[n+1]);showN(f.elements[N[n+1]]);}else if(phE(true)){showF(document.getElementById("phErr"));}else{x.blur();const b=f.querySelector("[type=submit]");b.focus({preventScroll:true});showF(f.querySelector(".ordnote"));}});});}
 /* עותק של כל הזמנה נשלח למייל של החנות */
+document.getElementById("ordForm").addEventListener("input",()=>TK("step-form","התחילו למלא הזמנה"));
 const MAIL_URL="https://script.google.com/macros/s/AKfycbxNZrCrppR3SJio5h2DEEfa3ELmTg47-y1W5pAJ7m2B_ugBnG9PQyty6Hjf59CPGSREkA/exec";let lastMail="",noP=Promise.resolve(0);
 document.getElementById("ordForm").addEventListener("submit",e=>{
   e.preventDefault();const f=e.target, v=k=>f.elements[k].value.trim(), err=document.getElementById("ordErr");
@@ -1979,7 +1984,7 @@ document.getElementById("ordForm").addEventListener("submit",e=>{
   err.hidden=true;const X=xOn()&&SUM().z?"*** אקספרס – מהיום להיום ***":"";
   const lines=cart.map((c,i)=>{const p=P.find(x=>x.id===c.id);const o=cAdj(p,optOf(p,c.o));const vv=c.c&&p.colors?p.colors.find(x=>x.n===c.c):null;return `${i+1}. ${p.name}${c.c?" – "+(p.vlab||"צבע")+": "+c.c:""}${vv&&vv.sku||p.sku?` (מק"ט ${vv&&vv.sku||p.sku})`:""} × ${c.q}`+(p.price?` – ${nis(p.price*c.q)}`:"")+`\n   ${o.k==="pick"?"🏬":o.k==="del"?"🚚":"🔧"} ${o.l}${o.z?(X?" - אקספרס":""):": "+ovQ(p,o,i)}`;});
   const msg=(X?[X]:[]).concat(["היי כפר השעשועים להבים,","אשמח להזמין:","",...lines,(()=>{const {t,s,ask,z,zv}=SUM();return (z?(X?"🚚 "+XNAME+" ל":"🚚 משלוח ל")+v("city")+": "+(zv===null?"בתיאום":nis(zv))+"\n":"")+"סה\"כ לתשלום: "+nis(t+s)+(ask?" (+ משלוח בתיאום)":"");})(),"","שם: "+v("name"),"טלפון: "+v("phone"),"מייל: "+v("email"),pkAll()?"איסוף עצמי מהחנות בלהבים":"כתובת: "+v("city")+", "+v("street")]).concat(v("notes")?["הערות: "+v("notes")]:[]).join("\n");
-  if(msg!==lastMail){lastMail=msg;noP=Promise.resolve(0);try{noP=fetch(MAIL_URL,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:(X?"אקספרס – ":"")+v("name"),phone:ph,email:v("email"),items:cart.map(c=>{const p=P.find(x=>x.id===c.id);return p.name+(c.c?" – "+c.c:"")+(c.q>1?" × "+c.q:"");}).join("\n"),total:(()=>{const {t,s,ask}=SUM();return nis(t+s)+(ask?" (+ משלוח בתיאום)":"");})(),order:(X?X+"\n\n":"")+msg.split("\n").slice(X?4:3).join("\n")})}).then(x=>x.json().then(j=>Number(j.no)||0,()=>0),()=>{lastMail="";return 0;});}catch(e){lastMail="";}}
+  if(msg!==lastMail){lastMail=msg;TK("step-order","שלחו הזמנה");noP=Promise.resolve(0);try{noP=fetch(MAIL_URL,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:(X?"אקספרס – ":"")+v("name"),phone:ph,email:v("email"),items:cart.map(c=>{const p=P.find(x=>x.id===c.id);return p.name+(c.c?" – "+c.c:"")+(c.q>1?" × "+c.q:"");}).join("\n"),total:(()=>{const {t,s,ask}=SUM();return nis(t+s)+(ask?" (+ משלוח בתיאום)":"");})(),order:(X?X+"\n\n":"")+msg.split("\n").slice(X?4:3).join("\n")})}).then(x=>x.json().then(j=>Number(j.no)||0,()=>0),()=>{lastMail="";return 0;});}catch(e){lastMail="";}}
   let wu="https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent(msg);oDone(wu);clearTimeout(waT);
   /* וואטסאפ לא נפתח לבד. רק אם ההזמנה לא נקלטה (אין מספר הזמנה) הוא נפתח כגיבוי */
   const me=++waN,go=()=>{if(me!==waN)return;waN++;clearTimeout(waT);const w=window.open(wu,"_blank");if(w)try{w.opener=null;}catch(e){}else if(matchMedia("(pointer:coarse)").matches)location.href=wu;};waT=setTimeout(go,25000);
